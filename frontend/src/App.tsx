@@ -100,8 +100,24 @@ export default function App() {
       </main>
       <footer className="site-disclosure">
         <p>
-          Built on the Cinderhaven synthetic dataset. Cost models are computed
-          from physics and published rate benchmarks, not asserted.
+          Built on the Cinderhaven synthetic dataset. Freight and parcel costs
+          are computed from physics and published rate benchmarks. The
+          chargeback cost is a model assumption, not a published rate.
+        </p>
+        <p className="site-disclosure__sources" id="sources">
+          Sources, checked December 6, 2026. Compliance chargebacks: the $200
+          per-event charge is a model assumption taken from a supplier quality
+          program's $200 administration fee per purchase order per defect, as
+          described in SPS Commerce,{' '}
+          <a
+            href="https://www.spscommerce.com/community/articles/calculating-sqep-fines-by-defect"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Calculating SQEP Fines by Defect
+          </a>{' '}
+          (updated June 21, 2023). That page lists no defect for dimension or
+          weight mismatches and gives no event count.
         </p>
       </footer>
     </div>

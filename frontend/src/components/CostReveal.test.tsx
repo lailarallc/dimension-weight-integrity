@@ -70,6 +70,17 @@ describe('CostReveal', () => {
     expect(screen.getByText(`${formatCurrency(chargeback.annual_cost)}/yr`)).toBeInTheDocument()
   })
 
+  it('labels the chargeback rate as a model assumption and names no partner', () => {
+    const { container } = render(<CostReveal data={data} onComplete={vi.fn()} />)
+    const cbSection = screen.getByText('Compliance Chargebacks').closest('section')!
+    expect(cbSection.textContent).toContain(
+      `Model assumption: ${formatCurrency(chargeback.per_unit_delta)} per event`,
+    )
+    expect(container.textContent).not.toMatch(
+      /Walmart|Kroger|Costco|Whole Foods|Sprouts|UNFI|KeHE|Surpass/,
+    )
+  })
+
   it('calls onComplete when Continue button is clicked', async () => {
     const onComplete = vi.fn()
     render(<CostReveal data={data} onComplete={onComplete} />)
