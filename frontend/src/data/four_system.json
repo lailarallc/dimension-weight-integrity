@@ -1,0 +1,1263 @@
+{
+  "tolerances": {
+    "weight_lb": 0.5,
+    "dimension_in": 0.5
+  },
+  "skus": [
+    {
+      "sku": "CHP-AS-001",
+      "wms": {
+        "case_gross_weight_lb": 17.81,
+        "case_length_in": 10.43,
+        "case_width_in": 9.17,
+        "case_height_in": 7.14
+      },
+      "erp": {
+        "case_gross_weight_lb": 16.97,
+        "case_length_in": 10.0,
+        "case_width_in": 9.0,
+        "case_height_in": 7.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 18.0,
+        "case_length_in": 10.2,
+        "case_width_in": 9.2,
+        "case_height_in": 7.3
+      },
+      "shopify": {
+        "ship_weight_lb": 1.4231,
+        "dtc_parcel_gross_lb": 2.4731
+      }
+    },
+    {
+      "sku": "CHP-AS-002",
+      "wms": {
+        "case_gross_weight_lb": 21.5,
+        "case_length_in": 11.25,
+        "case_width_in": 8.5,
+        "case_height_in": 5.25
+      },
+      "erp": {
+        "case_gross_weight_lb": 20.0,
+        "case_length_in": 11.0,
+        "case_width_in": 8.0,
+        "case_height_in": 5.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 22.0,
+        "case_length_in": 13.0,
+        "case_width_in": 11.0,
+        "case_height_in": 7.0
+      },
+      "shopify": {
+        "ship_weight_lb": 1.0,
+        "dtc_parcel_gross_lb": 2.05
+      }
+    },
+    {
+      "sku": "CHP-AS-003",
+      "wms": {
+        "case_gross_weight_lb": 26.87,
+        "case_length_in": 10.41,
+        "case_width_in": 9.36,
+        "case_height_in": 9.2
+      },
+      "erp": {
+        "case_gross_weight_lb": 25.03,
+        "case_length_in": 10.0,
+        "case_width_in": 9.0,
+        "case_height_in": 9.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 27.5,
+        "case_length_in": 10.2,
+        "case_width_in": 9.3,
+        "case_height_in": 9.1
+      },
+      "shopify": {
+        "ship_weight_lb": 1.0751,
+        "dtc_parcel_gross_lb": 2.1251
+      }
+    },
+    {
+      "sku": "CHP-AS-004",
+      "wms": {
+        "case_gross_weight_lb": 5.6,
+        "case_length_in": 11.61,
+        "case_width_in": 12.14,
+        "case_height_in": 9.21
+      },
+      "erp": {
+        "case_gross_weight_lb": 0.4425,
+        "case_length_in": 12.0,
+        "case_width_in": 12.0,
+        "case_height_in": 9.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 6.0,
+        "case_length_in": 12.8,
+        "case_width_in": 14.5,
+        "case_height_in": 11.1
+      },
+      "shopify": {
+        "ship_weight_lb": 0.4425,
+        "dtc_parcel_gross_lb": 1.4925
+      }
+    },
+    {
+      "sku": "CHP-AS-005",
+      "wms": {
+        "case_gross_weight_lb": 9.49,
+        "case_length_in": 14.87,
+        "case_width_in": 12.92,
+        "case_height_in": 6.22
+      },
+      "erp": {
+        "case_gross_weight_lb": 9.17,
+        "case_length_in": 15.0,
+        "case_width_in": 13.0,
+        "case_height_in": 6.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 9.5,
+        "case_length_in": 14.7,
+        "case_width_in": 12.9,
+        "case_height_in": 6.0
+      },
+      "shopify": {
+        "ship_weight_lb": 0.7527,
+        "dtc_parcel_gross_lb": 1.8027
+      }
+    },
+    {
+      "sku": "CHP-AS-006",
+      "wms": {
+        "case_gross_weight_lb": 21.32,
+        "case_length_in": 15.69,
+        "case_width_in": 9.81,
+        "case_height_in": 5.59
+      },
+      "erp": {
+        "case_gross_weight_lb": 20.11,
+        "case_length_in": 16.0,
+        "case_width_in": 10.0,
+        "case_height_in": 6.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 21.5,
+        "case_length_in": 17.8,
+        "case_width_in": 12.2,
+        "case_height_in": 6.8
+      },
+      "shopify": {
+        "ship_weight_lb": 1.6893,
+        "dtc_parcel_gross_lb": 2.7393
+      }
+    },
+    {
+      "sku": "CHP-AS-007",
+      "wms": {
+        "case_gross_weight_lb": 24.23,
+        "case_length_in": 12.48,
+        "case_width_in": 8.43,
+        "case_height_in": 6.38
+      },
+      "erp": {
+        "case_gross_weight_lb": 22.57,
+        "case_length_in": 13.0,
+        "case_width_in": 9.0,
+        "case_height_in": 7.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 24.5,
+        "case_length_in": 14.8,
+        "case_width_in": 9.4,
+        "case_height_in": 7.3
+      },
+      "shopify": {
+        "ship_weight_lb": 1.9315,
+        "dtc_parcel_gross_lb": 2.9815
+      }
+    },
+    {
+      "sku": "CHP-AS-008",
+      "wms": {
+        "case_gross_weight_lb": 22.03,
+        "case_length_in": 14.9,
+        "case_width_in": 12.77,
+        "case_height_in": 5.61
+      },
+      "erp": {
+        "case_gross_weight_lb": 21.39,
+        "case_length_in": 15.0,
+        "case_width_in": 13.0,
+        "case_height_in": 6.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 22.5,
+        "case_length_in": 18.3,
+        "case_width_in": 15.9,
+        "case_height_in": 6.7
+      },
+      "shopify": {
+        "ship_weight_lb": 1.756,
+        "dtc_parcel_gross_lb": 2.806
+      }
+    },
+    {
+      "sku": "CHP-AS-009",
+      "wms": {
+        "case_gross_weight_lb": 15.76,
+        "case_length_in": 17.66,
+        "case_width_in": 10.49,
+        "case_height_in": 9.38
+      },
+      "erp": {
+        "case_gross_weight_lb": 15.32,
+        "case_length_in": 18.0,
+        "case_width_in": 10.0,
+        "case_height_in": 9.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 16.0,
+        "case_length_in": 17.8,
+        "case_width_in": 10.3,
+        "case_height_in": 9.3
+      },
+      "shopify": {
+        "ship_weight_lb": 1.258,
+        "dtc_parcel_gross_lb": 2.308
+      }
+    },
+    {
+      "sku": "CHP-AS-010",
+      "wms": {
+        "case_gross_weight_lb": 21.81,
+        "case_length_in": 14.79,
+        "case_width_in": 13.28,
+        "case_height_in": 9.29
+      },
+      "erp": {
+        "case_gross_weight_lb": 20.17,
+        "case_length_in": 15.0,
+        "case_width_in": 13.0,
+        "case_height_in": 9.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 22.0,
+        "case_length_in": 18.3,
+        "case_width_in": 15.6,
+        "case_height_in": 10.6
+      },
+      "shopify": {
+        "ship_weight_lb": 1.727,
+        "dtc_parcel_gross_lb": 2.777
+      }
+    },
+    {
+      "sku": "CHP-DG-001",
+      "wms": {
+        "case_gross_weight_lb": 20.36,
+        "case_length_in": 14.56,
+        "case_width_in": 12.74,
+        "case_height_in": 9.21
+      },
+      "erp": {
+        "case_gross_weight_lb": 19.39,
+        "case_length_in": 14.0,
+        "case_width_in": 13.0,
+        "case_height_in": 9.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 20.5,
+        "case_length_in": 14.3,
+        "case_width_in": 12.7,
+        "case_height_in": 9.2
+      },
+      "shopify": {
+        "ship_weight_lb": 1.62,
+        "dtc_parcel_gross_lb": 2.67
+      }
+    },
+    {
+      "sku": "CHP-DG-002",
+      "wms": {
+        "case_gross_weight_lb": 5.07,
+        "case_length_in": 12.74,
+        "case_width_in": 8.26,
+        "case_height_in": 11.43
+      },
+      "erp": {
+        "case_gross_weight_lb": 4.66,
+        "case_length_in": 13.0,
+        "case_width_in": 8.0,
+        "case_height_in": 12.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 5.5,
+        "case_length_in": 12.6,
+        "case_width_in": 8.1,
+        "case_height_in": 11.6
+      },
+      "shopify": {
+        "ship_weight_lb": 0.4009,
+        "dtc_parcel_gross_lb": 1.4509
+      }
+    },
+    {
+      "sku": "CHP-DG-003",
+      "wms": {
+        "case_gross_weight_lb": 45.09,
+        "case_length_in": 16.56,
+        "case_width_in": 9.73,
+        "case_height_in": 6.21
+      },
+      "erp": {
+        "case_gross_weight_lb": 42.85,
+        "case_length_in": 17.0,
+        "case_width_in": 10.0,
+        "case_height_in": 6.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 46.0,
+        "case_length_in": 16.6,
+        "case_width_in": 9.8,
+        "case_height_in": 6.3
+      },
+      "shopify": {
+        "ship_weight_lb": 1.806,
+        "dtc_parcel_gross_lb": 2.856
+      }
+    },
+    {
+      "sku": "CHP-DG-004",
+      "wms": {
+        "case_gross_weight_lb": 45.88,
+        "case_length_in": 17.77,
+        "case_width_in": 8.42,
+        "case_height_in": 9.0
+      },
+      "erp": {
+        "case_gross_weight_lb": 1.8048,
+        "case_length_in": 18.0,
+        "case_width_in": 9.0,
+        "case_height_in": 9.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 45.5,
+        "case_length_in": 19.7,
+        "case_width_in": 9.8,
+        "case_height_in": 11.0
+      },
+      "shopify": {
+        "ship_weight_lb": 1.8048,
+        "dtc_parcel_gross_lb": 2.8548
+      }
+    },
+    {
+      "sku": "CHP-DG-005",
+      "wms": {
+        "case_gross_weight_lb": 10.49,
+        "case_length_in": 16.29,
+        "case_width_in": 12.58,
+        "case_height_in": 6.65
+      },
+      "erp": {
+        "case_gross_weight_lb": 10.17,
+        "case_length_in": 16.0,
+        "case_width_in": 13.0,
+        "case_height_in": 7.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 11.0,
+        "case_length_in": 16.1,
+        "case_width_in": 12.6,
+        "case_height_in": 6.8
+      },
+      "shopify": {
+        "ship_weight_lb": 0.75,
+        "dtc_parcel_gross_lb": 1.8
+      }
+    },
+    {
+      "sku": "CHP-DG-006",
+      "wms": {
+        "case_gross_weight_lb": 14.55,
+        "case_length_in": 12.97,
+        "case_width_in": 9.47,
+        "case_height_in": 11.27
+      },
+      "erp": {
+        "case_gross_weight_lb": 14.12,
+        "case_length_in": 13.0,
+        "case_width_in": 10.0,
+        "case_height_in": 11.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 15.0,
+        "case_length_in": 12.9,
+        "case_width_in": 9.6,
+        "case_height_in": 11.2
+      },
+      "shopify": {
+        "ship_weight_lb": 1.1605,
+        "dtc_parcel_gross_lb": 2.2105
+      }
+    },
+    {
+      "sku": "CHP-DG-007",
+      "wms": {
+        "case_gross_weight_lb": 13.68,
+        "case_length_in": 10.96,
+        "case_width_in": 11.1,
+        "case_height_in": 10.63
+      },
+      "erp": {
+        "case_gross_weight_lb": 12.72,
+        "case_length_in": 11.0,
+        "case_width_in": 11.0,
+        "case_height_in": 10.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 14.0,
+        "case_length_in": 13.4,
+        "case_width_in": 13.8,
+        "case_height_in": 12.8
+      },
+      "shopify": {
+        "ship_weight_lb": 1.077,
+        "dtc_parcel_gross_lb": 2.127
+      }
+    },
+    {
+      "sku": "CHP-DG-008",
+      "wms": {
+        "case_gross_weight_lb": 9.1,
+        "case_length_in": 12.29,
+        "case_width_in": 13.74,
+        "case_height_in": 9.7
+      },
+      "erp": {
+        "case_gross_weight_lb": 8.56,
+        "case_length_in": 12.0,
+        "case_width_in": 14.0,
+        "case_height_in": 10.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 9.5,
+        "case_length_in": 14.1,
+        "case_width_in": 15.9,
+        "case_height_in": 11.0
+      },
+      "shopify": {
+        "ship_weight_lb": 0.7218,
+        "dtc_parcel_gross_lb": 1.7718
+      }
+    },
+    {
+      "sku": "CHP-DG-009",
+      "wms": {
+        "case_gross_weight_lb": 13.91,
+        "case_length_in": 14.29,
+        "case_width_in": 8.69,
+        "case_height_in": 7.13
+      },
+      "erp": {
+        "case_gross_weight_lb": 1.101,
+        "case_length_in": 14.0,
+        "case_width_in": 9.0,
+        "case_height_in": 7.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 14.0,
+        "case_length_in": 17.2,
+        "case_width_in": 10.8,
+        "case_height_in": 8.5
+      },
+      "shopify": {
+        "ship_weight_lb": 1.101,
+        "dtc_parcel_gross_lb": 2.151
+      }
+    },
+    {
+      "sku": "CHP-DG-010",
+      "wms": {
+        "case_gross_weight_lb": 11.83,
+        "case_length_in": 14.96,
+        "case_width_in": 9.39,
+        "case_height_in": 7.56
+      },
+      "erp": {
+        "case_gross_weight_lb": 11.35,
+        "case_length_in": 15.0,
+        "case_width_in": 9.0,
+        "case_height_in": 7.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 12.0,
+        "case_length_in": 14.7,
+        "case_width_in": 9.4,
+        "case_height_in": 7.3
+      },
+      "shopify": {
+        "ship_weight_lb": 0.75,
+        "dtc_parcel_gross_lb": 1.8
+      }
+    },
+    {
+      "sku": "CHP-PS-001",
+      "wms": {
+        "case_gross_weight_lb": 19.38,
+        "case_length_in": 10.13,
+        "case_width_in": 9.48,
+        "case_height_in": 7.83
+      },
+      "erp": {
+        "case_gross_weight_lb": 1.5273,
+        "case_length_in": 10.0,
+        "case_width_in": 9.0,
+        "case_height_in": 8.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 19.5,
+        "case_length_in": 10.4,
+        "case_width_in": 9.4,
+        "case_height_in": 7.7
+      },
+      "shopify": {
+        "ship_weight_lb": 1.5273,
+        "dtc_parcel_gross_lb": 2.5773
+      }
+    },
+    {
+      "sku": "CHP-PS-002",
+      "wms": {
+        "case_gross_weight_lb": 6.65,
+        "case_length_in": 11.74,
+        "case_width_in": 8.68,
+        "case_height_in": 7.48
+      },
+      "erp": {
+        "case_gross_weight_lb": 6.35,
+        "case_length_in": 12.0,
+        "case_width_in": 9.0,
+        "case_height_in": 8.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 7.0,
+        "case_length_in": 14.2,
+        "case_width_in": 9.7,
+        "case_height_in": 9.5
+      },
+      "shopify": {
+        "ship_weight_lb": 0.5277,
+        "dtc_parcel_gross_lb": 1.5777
+      }
+    },
+    {
+      "sku": "CHP-PS-003",
+      "wms": {
+        "case_gross_weight_lb": 19.39,
+        "case_length_in": 10.85,
+        "case_width_in": 8.72,
+        "case_height_in": 7.45
+      },
+      "erp": {
+        "case_gross_weight_lb": 18.58,
+        "case_length_in": 11.0,
+        "case_width_in": 8.0,
+        "case_height_in": 7.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 19.5,
+        "case_length_in": 10.9,
+        "case_width_in": 8.5,
+        "case_height_in": 7.3
+      },
+      "shopify": {
+        "ship_weight_lb": 1.4171,
+        "dtc_parcel_gross_lb": 2.4671
+      }
+    },
+    {
+      "sku": "CHP-PS-004",
+      "wms": {
+        "case_gross_weight_lb": 5.19,
+        "case_length_in": 17.49,
+        "case_width_in": 11.73,
+        "case_height_in": 5.22
+      },
+      "erp": {
+        "case_gross_weight_lb": 5.02,
+        "case_length_in": 17.0,
+        "case_width_in": 12.0,
+        "case_height_in": 5.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 5.5,
+        "case_length_in": 17.5,
+        "case_width_in": 11.9,
+        "case_height_in": 5.0
+      },
+      "shopify": {
+        "ship_weight_lb": 0.8272,
+        "dtc_parcel_gross_lb": 1.8772
+      }
+    },
+    {
+      "sku": "CHP-PS-005",
+      "wms": {
+        "case_gross_weight_lb": 17.11,
+        "case_length_in": 15.73,
+        "case_width_in": 9.05,
+        "case_height_in": 8.33
+      },
+      "erp": {
+        "case_gross_weight_lb": 15.92,
+        "case_length_in": 16.0,
+        "case_width_in": 9.0,
+        "case_height_in": 8.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 17.0,
+        "case_length_in": 15.8,
+        "case_width_in": 9.0,
+        "case_height_in": 8.3
+      },
+      "shopify": {
+        "ship_weight_lb": 0.6738,
+        "dtc_parcel_gross_lb": 1.7238
+      }
+    },
+    {
+      "sku": "CHP-PS-006",
+      "wms": {
+        "case_gross_weight_lb": 49.63,
+        "case_length_in": 15.25,
+        "case_width_in": 11.36,
+        "case_height_in": 10.25
+      },
+      "erp": {
+        "case_gross_weight_lb": 47.33,
+        "case_length_in": 15.0,
+        "case_width_in": 11.0,
+        "case_height_in": 10.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 50.0,
+        "case_length_in": 15.1,
+        "case_width_in": 11.3,
+        "case_height_in": 10.1
+      },
+      "shopify": {
+        "ship_weight_lb": 1.9832,
+        "dtc_parcel_gross_lb": 3.0332
+      }
+    },
+    {
+      "sku": "CHP-PS-007",
+      "wms": {
+        "case_gross_weight_lb": 44.09,
+        "case_length_in": 15.96,
+        "case_width_in": 9.28,
+        "case_height_in": 5.95
+      },
+      "erp": {
+        "case_gross_weight_lb": 40.7,
+        "case_length_in": 16.0,
+        "case_width_in": 9.0,
+        "case_height_in": 6.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 44.5,
+        "case_length_in": 16.2,
+        "case_width_in": 9.4,
+        "case_height_in": 6.2
+      },
+      "shopify": {
+        "ship_weight_lb": 1.7486,
+        "dtc_parcel_gross_lb": 2.7986
+      }
+    },
+    {
+      "sku": "CHP-PS-008",
+      "wms": {
+        "case_gross_weight_lb": 22.99,
+        "case_length_in": 12.33,
+        "case_width_in": 9.44,
+        "case_height_in": 8.95
+      },
+      "erp": {
+        "case_gross_weight_lb": 21.05,
+        "case_length_in": 12.0,
+        "case_width_in": 9.0,
+        "case_height_in": 9.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 23.0,
+        "case_length_in": 14.9,
+        "case_width_in": 11.6,
+        "case_height_in": 11.1
+      },
+      "shopify": {
+        "ship_weight_lb": 0.9047,
+        "dtc_parcel_gross_lb": 1.9547
+      }
+    },
+    {
+      "sku": "CHP-PS-009",
+      "wms": {
+        "case_gross_weight_lb": 22.51,
+        "case_length_in": 11.47,
+        "case_width_in": 12.15,
+        "case_height_in": 8.16
+      },
+      "erp": {
+        "case_gross_weight_lb": 22.02,
+        "case_length_in": 11.0,
+        "case_width_in": 12.0,
+        "case_height_in": 8.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 23.0,
+        "case_length_in": 11.3,
+        "case_width_in": 11.9,
+        "case_height_in": 8.4
+      },
+      "shopify": {
+        "ship_weight_lb": 1.8022,
+        "dtc_parcel_gross_lb": 2.8522
+      }
+    },
+    {
+      "sku": "CHP-PS-010",
+      "wms": {
+        "case_gross_weight_lb": 23.47,
+        "case_length_in": 13.45,
+        "case_width_in": 9.72,
+        "case_height_in": 7.61
+      },
+      "erp": {
+        "case_gross_weight_lb": 22.04,
+        "case_length_in": 14.0,
+        "case_width_in": 10.0,
+        "case_height_in": 7.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 23.5,
+        "case_length_in": 13.7,
+        "case_width_in": 9.6,
+        "case_height_in": 7.5
+      },
+      "shopify": {
+        "ship_weight_lb": 1.8633,
+        "dtc_parcel_gross_lb": 2.9133
+      }
+    },
+    {
+      "sku": "CHP-SB-001",
+      "wms": {
+        "case_gross_weight_lb": 12.85,
+        "case_length_in": 15.04,
+        "case_width_in": 9.39,
+        "case_height_in": 11.31
+      },
+      "erp": {
+        "case_gross_weight_lb": 12.19,
+        "case_length_in": 15.0,
+        "case_width_in": 9.0,
+        "case_height_in": 11.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 13.0,
+        "case_length_in": 15.1,
+        "case_width_in": 9.4,
+        "case_height_in": 11.4
+      },
+      "shopify": {
+        "ship_weight_lb": 0.5136,
+        "dtc_parcel_gross_lb": 1.5636
+      }
+    },
+    {
+      "sku": "CHP-SB-002",
+      "wms": {
+        "case_gross_weight_lb": 45.07,
+        "case_length_in": 10.53,
+        "case_width_in": 9.29,
+        "case_height_in": 10.03
+      },
+      "erp": {
+        "case_gross_weight_lb": 43.17,
+        "case_length_in": 11.0,
+        "case_width_in": 9.0,
+        "case_height_in": 10.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 45.0,
+        "case_length_in": 13.0,
+        "case_width_in": 10.4,
+        "case_height_in": 12.1
+      },
+      "shopify": {
+        "ship_weight_lb": 1.7754,
+        "dtc_parcel_gross_lb": 2.8254
+      }
+    },
+    {
+      "sku": "CHP-SB-003",
+      "wms": {
+        "case_gross_weight_lb": 9.4,
+        "case_length_in": 10.91,
+        "case_width_in": 13.52,
+        "case_height_in": 9.68
+      },
+      "erp": {
+        "case_gross_weight_lb": 8.83,
+        "case_length_in": 11.0,
+        "case_width_in": 14.0,
+        "case_height_in": 9.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 9.5,
+        "case_length_in": 12.7,
+        "case_width_in": 16.9,
+        "case_height_in": 11.5
+      },
+      "shopify": {
+        "ship_weight_lb": 0.7428,
+        "dtc_parcel_gross_lb": 1.7928
+      }
+    },
+    {
+      "sku": "CHP-SB-004",
+      "wms": {
+        "case_gross_weight_lb": 29.23,
+        "case_length_in": 15.42,
+        "case_width_in": 12.85,
+        "case_height_in": 6.95
+      },
+      "erp": {
+        "case_gross_weight_lb": 27.53,
+        "case_length_in": 15.0,
+        "case_width_in": 13.0,
+        "case_height_in": 7.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 29.5,
+        "case_length_in": 15.4,
+        "case_width_in": 12.8,
+        "case_height_in": 7.1
+      },
+      "shopify": {
+        "ship_weight_lb": 1.1563,
+        "dtc_parcel_gross_lb": 2.2063
+      }
+    },
+    {
+      "sku": "CHP-SB-005",
+      "wms": {
+        "case_gross_weight_lb": 13.91,
+        "case_length_in": 13.37,
+        "case_width_in": 10.58,
+        "case_height_in": 8.67
+      },
+      "erp": {
+        "case_gross_weight_lb": 0.5551,
+        "case_length_in": 13.0,
+        "case_width_in": 11.0,
+        "case_height_in": 9.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 14.0,
+        "case_length_in": 13.4,
+        "case_width_in": 10.5,
+        "case_height_in": 8.8
+      },
+      "shopify": {
+        "ship_weight_lb": 0.5551,
+        "dtc_parcel_gross_lb": 1.6051
+      }
+    },
+    {
+      "sku": "CHP-SB-006",
+      "wms": {
+        "case_gross_weight_lb": 19.63,
+        "case_length_in": 11.9,
+        "case_width_in": 13.97,
+        "case_height_in": 6.45
+      },
+      "erp": {
+        "case_gross_weight_lb": 18.8,
+        "case_length_in": 12.0,
+        "case_width_in": 14.0,
+        "case_height_in": 7.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 20.0,
+        "case_length_in": 14.9,
+        "case_width_in": 17.0,
+        "case_height_in": 7.5
+      },
+      "shopify": {
+        "ship_weight_lb": 1.5665,
+        "dtc_parcel_gross_lb": 2.6165
+      }
+    },
+    {
+      "sku": "CHP-SB-007",
+      "wms": {
+        "case_gross_weight_lb": 28.35,
+        "case_length_in": 12.89,
+        "case_width_in": 12.96,
+        "case_height_in": 7.36
+      },
+      "erp": {
+        "case_gross_weight_lb": 27.18,
+        "case_length_in": 13.0,
+        "case_width_in": 13.0,
+        "case_height_in": 7.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 28.5,
+        "case_length_in": 12.7,
+        "case_width_in": 13.2,
+        "case_height_in": 7.5
+      },
+      "shopify": {
+        "ship_weight_lb": 1.0442,
+        "dtc_parcel_gross_lb": 2.0942
+      }
+    },
+    {
+      "sku": "CHP-SB-008",
+      "wms": {
+        "case_gross_weight_lb": 8.9,
+        "case_length_in": 13.45,
+        "case_width_in": 10.35,
+        "case_height_in": 7.89
+      },
+      "erp": {
+        "case_gross_weight_lb": 0.7043,
+        "case_length_in": 14.0,
+        "case_width_in": 11.0,
+        "case_height_in": 8.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 9.0,
+        "case_length_in": 13.6,
+        "case_width_in": 10.5,
+        "case_height_in": 7.7
+      },
+      "shopify": {
+        "ship_weight_lb": 0.7043,
+        "dtc_parcel_gross_lb": 1.7543
+      }
+    },
+    {
+      "sku": "CHP-SB-009",
+      "wms": {
+        "case_gross_weight_lb": 20.18,
+        "case_length_in": 17.38,
+        "case_width_in": 10.8,
+        "case_height_in": 11.32
+      },
+      "erp": {
+        "case_gross_weight_lb": 19.26,
+        "case_length_in": 17.0,
+        "case_width_in": 11.0,
+        "case_height_in": 11.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 20.5,
+        "case_length_in": 21.2,
+        "case_width_in": 11.9,
+        "case_height_in": 13.8
+      },
+      "shopify": {
+        "ship_weight_lb": 0.7997,
+        "dtc_parcel_gross_lb": 1.8497
+      }
+    },
+    {
+      "sku": "CHP-SB-010",
+      "wms": {
+        "case_gross_weight_lb": 16.03,
+        "case_length_in": 10.2,
+        "case_width_in": 13.97,
+        "case_height_in": 10.98
+      },
+      "erp": {
+        "case_gross_weight_lb": 15.3,
+        "case_length_in": 10.0,
+        "case_width_in": 14.0,
+        "case_height_in": 11.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 16.5,
+        "case_length_in": 10.4,
+        "case_width_in": 14.0,
+        "case_height_in": 11.0
+      },
+      "shopify": {
+        "ship_weight_lb": 1.2805,
+        "dtc_parcel_gross_lb": 2.3305
+      }
+    },
+    {
+      "sku": "CHP-SC-001",
+      "wms": {
+        "case_gross_weight_lb": 16.35,
+        "case_length_in": 12.21,
+        "case_width_in": 9.25,
+        "case_height_in": 11.63
+      },
+      "erp": {
+        "case_gross_weight_lb": 15.42,
+        "case_length_in": 12.0,
+        "case_width_in": 9.0,
+        "case_height_in": 11.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 16.5,
+        "case_length_in": 12.1,
+        "case_width_in": 9.2,
+        "case_height_in": 11.4
+      },
+      "shopify": {
+        "ship_weight_lb": 0.75,
+        "dtc_parcel_gross_lb": 1.8
+      }
+    },
+    {
+      "sku": "CHP-SC-002",
+      "wms": {
+        "case_gross_weight_lb": 12.99,
+        "case_length_in": 11.7,
+        "case_width_in": 13.91,
+        "case_height_in": 9.24
+      },
+      "erp": {
+        "case_gross_weight_lb": 12.5,
+        "case_length_in": 12.0,
+        "case_width_in": 14.0,
+        "case_height_in": 9.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 13.5,
+        "case_length_in": 14.4,
+        "case_width_in": 15.9,
+        "case_height_in": 11.1
+      },
+      "shopify": {
+        "ship_weight_lb": 1.039,
+        "dtc_parcel_gross_lb": 2.089
+      }
+    },
+    {
+      "sku": "CHP-SC-003",
+      "wms": {
+        "case_gross_weight_lb": 6.84,
+        "case_length_in": 10.23,
+        "case_width_in": 9.53,
+        "case_height_in": 9.72
+      },
+      "erp": {
+        "case_gross_weight_lb": 0.5455,
+        "case_length_in": 10.0,
+        "case_width_in": 10.0,
+        "case_height_in": 10.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 7.0,
+        "case_length_in": 12.1,
+        "case_width_in": 10.9,
+        "case_height_in": 11.9
+      },
+      "shopify": {
+        "ship_weight_lb": 0.5455,
+        "dtc_parcel_gross_lb": 1.5955
+      }
+    },
+    {
+      "sku": "CHP-SC-004",
+      "wms": {
+        "case_gross_weight_lb": 20.91,
+        "case_length_in": 13.25,
+        "case_width_in": 8.59,
+        "case_height_in": 5.38
+      },
+      "erp": {
+        "case_gross_weight_lb": 19.53,
+        "case_length_in": 13.0,
+        "case_width_in": 8.0,
+        "case_height_in": 5.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 21.5,
+        "case_length_in": 13.4,
+        "case_width_in": 8.4,
+        "case_height_in": 5.4
+      },
+      "shopify": {
+        "ship_weight_lb": 1.6673,
+        "dtc_parcel_gross_lb": 2.7173
+      }
+    },
+    {
+      "sku": "CHP-SC-005",
+      "wms": {
+        "case_gross_weight_lb": 25.3,
+        "case_length_in": 14.26,
+        "case_width_in": 13.61,
+        "case_height_in": 11.41
+      },
+      "erp": {
+        "case_gross_weight_lb": 1.9938,
+        "case_length_in": 14.0,
+        "case_width_in": 14.0,
+        "case_height_in": 11.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 25.5,
+        "case_length_in": 16.1,
+        "case_width_in": 15.3,
+        "case_height_in": 12.6
+      },
+      "shopify": {
+        "ship_weight_lb": 1.9938,
+        "dtc_parcel_gross_lb": 3.0438
+      }
+    },
+    {
+      "sku": "CHP-SC-006",
+      "wms": {
+        "case_gross_weight_lb": 5.31,
+        "case_length_in": 12.96,
+        "case_width_in": 12.3,
+        "case_height_in": 9.39
+      },
+      "erp": {
+        "case_gross_weight_lb": 4.94,
+        "case_length_in": 13.0,
+        "case_width_in": 12.0,
+        "case_height_in": 9.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 5.5,
+        "case_length_in": 12.7,
+        "case_width_in": 12.1,
+        "case_height_in": 9.2
+      },
+      "shopify": {
+        "ship_weight_lb": 0.4184,
+        "dtc_parcel_gross_lb": 1.4684
+      }
+    },
+    {
+      "sku": "CHP-SC-007",
+      "wms": {
+        "case_gross_weight_lb": 10.35,
+        "case_length_in": 12.47,
+        "case_width_in": 8.53,
+        "case_height_in": 8.56
+      },
+      "erp": {
+        "case_gross_weight_lb": 0.8269,
+        "case_length_in": 12.0,
+        "case_width_in": 9.0,
+        "case_height_in": 9.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 10.5,
+        "case_length_in": 12.5,
+        "case_width_in": 8.7,
+        "case_height_in": 8.6
+      },
+      "shopify": {
+        "ship_weight_lb": 0.8269,
+        "dtc_parcel_gross_lb": 1.8769
+      }
+    },
+    {
+      "sku": "CHP-SC-008",
+      "wms": {
+        "case_gross_weight_lb": 7.03,
+        "case_length_in": 17.57,
+        "case_width_in": 13.5,
+        "case_height_in": 7.46
+      },
+      "erp": {
+        "case_gross_weight_lb": 1.126,
+        "case_length_in": 18.0,
+        "case_width_in": 13.0,
+        "case_height_in": 8.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 7.5,
+        "case_length_in": 17.6,
+        "case_width_in": 13.3,
+        "case_height_in": 7.6
+      },
+      "shopify": {
+        "ship_weight_lb": 1.126,
+        "dtc_parcel_gross_lb": 2.176
+      }
+    },
+    {
+      "sku": "CHP-SC-009",
+      "wms": {
+        "case_gross_weight_lb": 15.22,
+        "case_length_in": 11.41,
+        "case_width_in": 13.44,
+        "case_height_in": 11.45
+      },
+      "erp": {
+        "case_gross_weight_lb": 14.6,
+        "case_length_in": 11.0,
+        "case_width_in": 13.0,
+        "case_height_in": 11.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 15.5,
+        "case_length_in": 11.4,
+        "case_width_in": 13.5,
+        "case_height_in": 11.2
+      },
+      "shopify": {
+        "ship_weight_lb": 1.2009,
+        "dtc_parcel_gross_lb": 2.2509
+      }
+    },
+    {
+      "sku": "CHP-SC-010",
+      "wms": {
+        "case_gross_weight_lb": 11.17,
+        "case_length_in": 15.14,
+        "case_width_in": 8.82,
+        "case_height_in": 6.75
+      },
+      "erp": {
+        "case_gross_weight_lb": 10.24,
+        "case_length_in": 15.0,
+        "case_width_in": 9.0,
+        "case_height_in": 7.0
+      },
+      "gdsn": {
+        "case_gross_weight_lb": 11.5,
+        "case_length_in": 17.4,
+        "case_width_in": 10.7,
+        "case_height_in": 8.6
+      },
+      "shopify": {
+        "ship_weight_lb": 0.8775,
+        "dtc_parcel_gross_lb": 1.9275
+      }
+    }
+  ],
+  "counts": {
+    "published_differs_from_erp": 48,
+    "erp_differs_from_warehouse": 43,
+    "total_skus": 50
+  }
+}

@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import type { Chapter } from './types'
 import { CHAPTER_ORDER, chapterIndex } from './types'
-import { heroData, allSkusData } from './data'
+import { heroData, allSkusData, fourSystemData } from './data'
 import { formatCurrency } from './utils/format'
 import ChapterNav from './components/ChapterNav'
 import QuizView from './components/QuizView'
@@ -96,7 +96,7 @@ export default function App() {
             </div>
           </>
         )}
-        {active === 'portfolio' && <PortfolioView data={allSkusData} />}
+        {active === 'portfolio' && <PortfolioView data={allSkusData} fourSystem={fourSystemData} />}
       </main>
       <footer className="site-disclosure">
         <p>

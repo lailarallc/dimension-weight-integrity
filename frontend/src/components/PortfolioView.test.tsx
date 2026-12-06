@@ -2,7 +2,14 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, it, expect } from 'vitest'
 import PortfolioView from './PortfolioView'
-import type { AllSkusData } from '../types'
+import type { AllSkusData, FourSystemData } from '../types'
+
+// Only the counts and tolerances render; the per-SKU values are not shown.
+const FOUR_SYSTEM: FourSystemData = {
+  tolerances: { weight_lb: 0.5, dimension_in: 0.5 },
+  skus: [],
+  counts: { published_differs_from_erp: 7, erp_differs_from_warehouse: 3, total_skus: 9 },
+}
 
 const HERO_SKU = {
   sku: 'CHP-0009',
@@ -73,7 +80,7 @@ function makeData(skus = [HERO_SKU, ZERO_COST_SKU, MEDIUM_COST_SKU]): AllSkusDat
 describe('PortfolioView', () => {
   it('renders the correct number of data rows', () => {
     const data = makeData()
-    render(<PortfolioView data={data} />)
+    render(<PortfolioView data={data} fourSystem={FOUR_SYSTEM} />)
     const rows = screen.getAllByRole('row')
     // 1 header row + 3 data rows = 4
     expect(rows).toHaveLength(4)
@@ -81,7 +88,7 @@ describe('PortfolioView', () => {
 
   it('shows aggregate KPIs: total cost, class mismatch count, total SKUs', () => {
     const data = makeData()
-    render(<PortfolioView data={data} />)
+    render(<PortfolioView data={data} fourSystem={FOUR_SYSTEM} />)
 
     // Find each KPI card by its label, then check the value in the same card
     const costLabel = screen.getByText('Total annual cost of divergence')
@@ -100,7 +107,7 @@ describe('PortfolioView', () => {
   it('sorts by annual cost descending by default, toggles on header click', async () => {
     const user = userEvent.setup()
     const data = makeData()
-    render(<PortfolioView data={data} />)
+    render(<PortfolioView data={data} fourSystem={FOUR_SYSTEM} />)
 
     const tbody = screen.getAllByRole('row').slice(1) // skip header
     // Default: desc by annual cost → hero ($1,014.28), medium ($220), zero ($0)
@@ -119,7 +126,7 @@ describe('PortfolioView', () => {
   it('expands a row on click to show per-driver cost detail', async () => {
     const user = userEvent.setup()
     const data = makeData()
-    render(<PortfolioView data={data} />)
+    render(<PortfolioView data={data} fourSystem={FOUR_SYSTEM} />)
 
     // Driver details should not be visible initially
     expect(screen.queryByText('LTL Reclassification')).not.toBeInTheDocument()
@@ -144,21 +151,21 @@ describe('PortfolioView', () => {
 
   it('hero SKU row shows matching cost data ($1,014.28)', () => {
     const data = makeData()
-    render(<PortfolioView data={data} />)
+    render(<PortfolioView data={data} fourSystem={FOUR_SYSTEM} />)
     const heroRow = screen.getByText('CHP-0009').closest('tr')!
     expect(within(heroRow).getByText('$1,014.28')).toBeInTheDocument()
   })
 
   it('SKU with zero total cost shows $0', () => {
     const data = makeData()
-    render(<PortfolioView data={data} />)
+    render(<PortfolioView data={data} fourSystem={FOUR_SYSTEM} />)
     const zeroRow = screen.getByText('CHP-0050').closest('tr')!
     expect(within(zeroRow).getByText('$0')).toBeInTheDocument()
   })
 
   it('sorts by keyboard alone: headers are focusable buttons that respond to Enter', async () => {
     const user = userEvent.setup()
-    render(<PortfolioView data={makeData()} />)
+    render(<PortfolioView data={makeData()} fourSystem={FOUR_SYSTEM} />)
 
     const costHeader = screen.getByRole('button', { name: /Annual Cost/ })
     costHeader.focus()
@@ -174,7 +181,7 @@ describe('PortfolioView', () => {
 
   it('expands a row by keyboard alone and exposes aria-expanded state', async () => {
     const user = userEvent.setup()
-    render(<PortfolioView data={makeData()} />)
+    render(<PortfolioView data={makeData()} fourSystem={FOUR_SYSTEM} />)
 
     const heroRow = screen.getByText('CHP-0009').closest('tr')!
     expect(heroRow).toHaveAttribute('aria-expanded', 'false')
@@ -190,9 +197,19 @@ describe('PortfolioView', () => {
     expect(screen.queryByText('LTL Reclassification')).not.toBeInTheDocument()
   })
 
+  it('shows both four-system counts out of the SKU total, with the tolerance', () => {
+    render(<PortfolioView data={makeData()} fourSystem={FOUR_SYSTEM} />)
+    const card = screen.getByTestId('pv-four-system-counts')
+    expect(within(card).getByText('7 of 9')).toBeInTheDocument()
+    expect(within(card).getByText('Published record differs from ERP')).toBeInTheDocument()
+    expect(within(card).getByText('3 of 9')).toBeInTheDocument()
+    expect(within(card).getByText('ERP differs from warehouse measurement')).toBeInTheDocument()
+    expect(card).toHaveTextContent('more than 0.5 lb or 0.5 in apart')
+  })
+
   it('announces the active sort column via aria-sort', async () => {
     const user = userEvent.setup()
-    render(<PortfolioView data={makeData()} />)
+    render(<PortfolioView data={makeData()} fourSystem={FOUR_SYSTEM} />)
 
     const costHeader = screen.getByRole('button', { name: /Annual Cost/ }).closest('th')!
     expect(costHeader).toHaveAttribute('aria-sort', 'descending')

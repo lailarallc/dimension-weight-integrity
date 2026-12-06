@@ -1,8 +1,10 @@
 """Export dbt mart data to static JSON for the frontend.
 
-Queries Postgres marts and produces hero.json (one showcased SKU) and
-all_skus.json (portfolio roll-up). The frontend displays these precomputed
-values; it does not recompute freight physics client-side.
+Queries Postgres marts and produces hero.json (one showcased SKU),
+all_skus.json (portfolio roll-up) and four_system.json (every SKU's values in
+the warehouse, ERP, published record and web store, plus two pairwise
+counts). The frontend displays these precomputed values; it does not recompute
+freight physics client-side.
 
 Usage:
     python scripts/export_frontend_json.py
@@ -15,6 +17,7 @@ import json
 import pathlib
 
 import psycopg2.extras
+import yaml
 
 from data_gen.shared import get_db_connection
 
@@ -30,6 +33,11 @@ MART_GOVERNED_MASTER = "dimension_weight_integrity.fct_governed_product_master"
 MART_DIVERGENCE = "dimension_weight_integrity.fct_attribute_divergence"
 MART_FREIGHT_CLASS = "dimension_weight_integrity.fct_freight_class_by_system"
 MART_COSTS = "dimension_weight_integrity.fct_dimension_cost"
+
+COST_PARAMS_PATH = pathlib.Path(__file__).parent.parent / "config" / "cost_params.yml"
+
+# The four like-to-like retail fields every case-level system carries.
+RETAIL_FIELDS = ("case_gross_weight_lb", "case_length_in", "case_width_in", "case_height_in")
 
 
 def query_mart(cur, table, sku=None):
@@ -187,6 +195,63 @@ def build_all_skus_json(cur):
     }
 
 
+def load_tolerances():
+    """The divergence tolerances (config/cost_params.yml, kept equal to the dbt
+    vars the mart flags with by tests/test_config_sync.py)."""
+    with open(COST_PARAMS_PATH, encoding="utf-8") as f:
+        tol = yaml.safe_load(f)["tolerances"]
+    return {"weight_lb": tol["weight_lb"], "dimension_in": tol["dimension_in"]}
+
+
+def build_four_system_json(divergences, tolerances):
+    """Every SKU's values in all four systems, and two pairwise counts.
+
+    Read from fct_attribute_divergence: system_value is each system's value and
+    mor_value is the warehouse (WMS) measurement of record. Two values "differ"
+    when they are further apart than the same absolute tolerance the mart flags
+    with (strictly greater than, as in fct_attribute_divergence.sql), on any of
+    the four retail fields. ERP vs warehouse is the mart's own comparison;
+    published record (GDSN) vs ERP is the same rule applied between the two.
+    """
+    tol_lb = decimal.Decimal(str(tolerances["weight_lb"]))
+    tol_in = decimal.Decimal(str(tolerances["dimension_in"]))
+
+    by_sku = {}
+    for row in divergences:
+        sku = by_sku.setdefault(row["sku"], {"sku": row["sku"], "wms": {}, "erp": {}, "gdsn": {}, "shopify": {}})
+        system, field = row["system"], row["field"]
+        if system == "shopify":
+            sku["shopify"]["ship_weight_lb"] = row["system_value"]
+            sku["shopify"]["dtc_parcel_gross_lb"] = row["mor_value"]
+        elif system in ("erp", "gdsn"):
+            sku[system][field] = row["system_value"]
+            sku["wms"][field] = row["mor_value"]
+
+    def differs(a, b):
+        for field in RETAIL_FIELDS:
+            tol = tol_lb if field.endswith("_lb") else tol_in
+            if abs(decimal.Decimal(a[field]) - decimal.Decimal(b[field])) > tol:
+                return True
+        return False
+
+    skus = [by_sku[k] for k in sorted(by_sku)]
+    for s in skus:
+        for system in ("wms", "erp", "gdsn"):
+            missing = [f for f in RETAIL_FIELDS if s[system].get(f) is None]
+            if missing:
+                raise ValueError(f"{s['sku']}: {system} is missing {missing}")
+
+    return {
+        "tolerances": tolerances,
+        "skus": skus,
+        "counts": {
+            "published_differs_from_erp": sum(1 for s in skus if differs(s["gdsn"], s["erp"])),
+            "erp_differs_from_warehouse": sum(1 for s in skus if differs(s["erp"], s["wms"])),
+            "total_skus": len(skus),
+        },
+    }
+
+
 def export(output_dir, hero_sku):
     conn = get_db_connection()
 
@@ -194,6 +259,9 @@ def export(output_dir, hero_sku):
         with conn.cursor(cursor_factory=psycopg2.extras.RealDictCursor) as cur:
             hero_data = build_hero_json(cur, hero_sku)
             all_skus_data = build_all_skus_json(cur)
+            four_system_data = build_four_system_json(
+                query_mart(cur, MART_DIVERGENCE), load_tolerances()
+            )
     finally:
         conn.close()
 
@@ -208,9 +276,16 @@ def export(output_dir, hero_sku):
     with open(all_path, "w", encoding="utf-8") as f:
         json.dump(all_skus_data, f, cls=DecimalEncoder, indent=2)
 
+    four_path = output_path / "four_system.json"
+    # LF on every OS: the file is stored -text (.gitattributes) and its bytes
+    # are SHA-locked in tests/test_demo_golden.py, which CI runs on Linux.
+    with open(four_path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(four_system_data, f, cls=DecimalEncoder, indent=2)
+
     print(f"Exported hero.json ({hero_path.stat().st_size} bytes)")
     print(f"Exported all_skus.json ({all_path.stat().st_size} bytes)")
-    return hero_path, all_path
+    print(f"Exported four_system.json ({four_path.stat().st_size} bytes)")
+    return hero_path, all_path, four_path
 
 
 def main():
