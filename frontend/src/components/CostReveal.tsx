@@ -14,7 +14,8 @@ interface DriverSection {
   explain: (basis: Record<string, unknown>, data: HeroData) => string
   unitLabel: string
   volumeLabel: string
-  source: string
+  // A function when the line quotes the driver's own figures.
+  source: string | ((driver: CostDriver) => string)
 }
 
 function num(basis: Record<string, unknown>, key: string): number | null {
@@ -85,8 +86,10 @@ const DRIVER_SECTIONS: DriverSection[] = [
       'Published dimensions do not match physical measurement. When a retailer DC flags the mismatch, the chargeback is assessed per event.',
     unitLabel: '/event',
     volumeLabel: 'events/yr',
-    source:
-      'Chargeback estimate: Walmart SQEP benchmarks via Surpass Solutions',
+    // No real partner name on this page: the basis for the per-event charge
+    // is listed under Sources in the site footer, away from any Cinderhaven figure.
+    source: (driver) =>
+      `Model assumption: ${formatCurrency(driver.per_unit_delta)} per event and ${formatCount(driver.annual_units)} events per year are modeled, not a published rate for dimension mismatches. Basis under Sources at the foot of the page.`,
   },
 ]
 
@@ -102,7 +105,9 @@ function DriverCard({ section, driver, data }: { section: DriverSection; driver:
         {section.unitLabel} &times; {formatCount(driver.annual_units)} {section.volumeLabel} ={' '}
         <span className="cost-driver__annual">{formatCurrency(driver.annual_cost)}/yr</span>
       </p>
-      <p className="cost-driver__source">{section.source}</p>
+      <p className="cost-driver__source">
+        {typeof section.source === 'function' ? section.source(driver) : section.source}
+      </p>
     </section>
   )
 }
