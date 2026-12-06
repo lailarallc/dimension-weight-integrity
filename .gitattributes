@@ -1,1 +1,4 @@
 * text=auto
+
+# Byte-locked by tests/test_demo_golden.py (CI runs on Linux): never convert line endings.
+frontend/src/data/four_system.json -text

@@ -57,6 +57,24 @@ Each entry:
 
 ---
 
+### 2026-12-05 — Four-system values ship in their own file, four_system.json
+- **Decision:** Export every SKU's warehouse, ERP, published-record (GDSN) and web-store (Shopify) values, plus two counts, to `frontend/src/data/four_system.json`, built from `fct_attribute_divergence` by `build_four_system_json`.
+- **Why:** A separate file leaves `hero.json` and `all_skus.json` byte-identical, so the golden SHA lock proves the 27-of-50 and 20-SKU figures did not move. Adding the fields to `all_skus.json` was the alternative; it would have forced a new golden hash on the file those figures live in.
+- **Scope:** `scripts/export_frontend_json.py`, `frontend/src/data/four_system.json`, Portfolio KPI row.
+- **Do not:** Fold these values into `all_skus.json` without re-proving the existing figures unchanged.
+
+### 2026-12-05 — "Differs" means more than the divergence tolerance on any retail field
+- **Decision:** Two systems differ for a SKU when case gross weight or any case dimension is more than 0.5 lb / 0.5 in apart (strictly greater, as the mart flags). ERP vs warehouse is the mart's own comparison; published record vs ERP applies the same rule between those two.
+- **Why:** Exact inequality counts 50 of 50 for both pairs (ERP rounds dimensions to whole inches, GDSN rounds weight up to 0.5 lb), which says nothing. The existing tolerance is already the project's definition of a divergence. Sensitivity: counting a gap of exactly 0.5 moves published-vs-ERP 48 → 49; ERP-vs-warehouse stays 43; at 1.0 they fall to 38 and 25.
+- **Scope:** `build_four_system_json`, the Portfolio card.
+- **Do not:** Read the two counts as a chain. In this data GDSN is generated from the physical case, not copied from ERP, so "published differs from ERP" does not mean the error entered between ERP and GDSN.
+
+### 2026-12-05 — four_system.json was first generated from the raw extracts, not the database
+- **Decision:** The committed file was produced by feeding `build_four_system_json` mart-shaped rows rebuilt from `data/generated/*.csv` (staging is casts only; MoR = WMS; DTC MoR = unit weight + 1.05 lb). No database was opened.
+- **Why:** The only database reachable is production behind a Fly tunnel, and the request allowed read-only access at most. The extracts reproduce every published figure they can be checked against: all 50 MoR weights, densities and classes; the 27 class mismatches; the 20 SKUs with LTL cost; every hero system value; and every SKU's divergence_count. `tests/test_export.py` pins the last two.
+- **Scope:** the 2026-12-05 version of `four_system.json`.
+- **Do not:** Treat this as proof the production marts hold the same values; that read has not been done.
+
 ## Visualization
 
 ### 2026-06-04 — Discovery narrative over dashboard

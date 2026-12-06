@@ -78,6 +78,33 @@ export interface AllSkusData {
   }
 }
 
+export interface RetailValues {
+  case_gross_weight_lb: number
+  case_length_in: number
+  case_width_in: number
+  case_height_in: number
+}
+
+// One SKU in all four systems: warehouse (wms, the measurement of record),
+// ERP, published record (gdsn) and web store (shopify).
+export interface FourSystemSku {
+  sku: string
+  wms: RetailValues
+  erp: RetailValues
+  gdsn: RetailValues
+  shopify: { ship_weight_lb: number; dtc_parcel_gross_lb: number }
+}
+
+export interface FourSystemData {
+  tolerances: { weight_lb: number; dimension_in: number }
+  skus: FourSystemSku[]
+  counts: {
+    published_differs_from_erp: number
+    erp_differs_from_warehouse: number
+    total_skus: number
+  }
+}
+
 export type Chapter = 'quiz' | 'cost' | 'paradox' | 'resolution' | 'portfolio'
 
 export const CHAPTER_ORDER: Chapter[] = ['quiz', 'cost', 'paradox', 'resolution', 'portfolio']

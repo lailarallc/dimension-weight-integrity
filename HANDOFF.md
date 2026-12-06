@@ -9,6 +9,16 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-05 — Four-system export + two counts (branch feat/four-system-counts, NOT merged)
+
+**Did:** Exported all 50 SKUs' warehouse/ERP/GDSN/Shopify values to `frontend/src/data/four_system.json` and added one Portfolio KPI card: published record differs from ERP for **48 of 50**; ERP differs from warehouse measurement for **43 of 50** (tolerance 0.5 lb / 0.5 in). `hero.json` and `all_skus.json` are byte-identical; 27 and 20 unchanged.
+
+**State:** 104 Python + 44 frontend tests pass, golden (10) and build clean, drift gate clean. The new file is stored LF and marked -text so its hash holds on the Linux golden CI. Checked in the browser at 1440 and 375. Awaiting owner's "merge it"; not deployed.
+
+**Open:** The file came from the raw extracts, not the DB (see DECISIONS 2026-12-05). The two counts are not a propagation chain: GDSN is generated from the physical case, not from ERP. The blog post wording needs that.
+
+---
+
 ## 2026-07-28 18:31 — SESSION CLOSE (wrap): post-wrap sensitivity deep-dive
 
 **Started from:** First wrap had closed the session at `bf980e7` (LTL unit

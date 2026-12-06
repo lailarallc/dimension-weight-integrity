@@ -30,6 +30,7 @@ DATA_DIR = REPO_ROOT / "frontend" / "src" / "data"
 GOLDEN_SHA256 = {
     "hero.json": "9cee4493226f7a4cf091c2a95b09deda3ed120c049c83d4d784280ed8d4bfee0",
     "all_skus.json": "01d736be4ece8153754d21e5e3ed577441dc0f384f9a2b1f779e3dbfa84dc628",
+    "four_system.json": "8cc06ba017cf445df19ecc76b4f1f2590cc81cd85b0009bc4643e71d3931ba1f",
 }
 
 
@@ -43,10 +44,15 @@ def all_skus():
     return json.loads((DATA_DIR / "all_skus.json").read_text(encoding="utf-8"))
 
 
+@pytest.fixture(scope="module")
+def four_system():
+    return json.loads((DATA_DIR / "four_system.json").read_text(encoding="utf-8"))
+
+
 class TestExportBytesAreLocked:
     """A checksum lock: the deployed JSON must be byte-identical to the golden."""
 
-    @pytest.mark.parametrize("name", ["hero.json", "all_skus.json"])
+    @pytest.mark.parametrize("name", ["hero.json", "all_skus.json", "four_system.json"])
     def test_exported_file_sha256_is_locked(self, name):
         actual = hashlib.sha256((DATA_DIR / name).read_bytes()).hexdigest()
         assert actual == GOLDEN_SHA256[name], (
@@ -96,3 +102,14 @@ class TestPortfolioFiguresAreLocked:
         assert agg["skus_with_class_mismatch"] == 27
         assert agg["total_skus"] == 50
         assert len(all_skus["skus"]) == 50
+
+
+class TestFourSystemCountsAreLocked:
+    """The two pairwise counts on the portfolio panel."""
+
+    def test_counts(self, four_system):
+        counts = four_system["counts"]
+        assert counts["published_differs_from_erp"] == 48
+        assert counts["erp_differs_from_warehouse"] == 43
+        assert counts["total_skus"] == 50
+        assert len(four_system["skus"]) == 50

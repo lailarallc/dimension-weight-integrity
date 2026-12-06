@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import type { AllSkusData, SkuSummary } from '../types'
+import type { AllSkusData, FourSystemData, SkuSummary } from '../types'
 import { formatCount, formatCurrency, formatWeight, formatClass } from '../utils/format'
 
 interface PortfolioViewProps {
   data: AllSkusData
+  fourSystem: FourSystemData
 }
 
 type SortColumn = 'sku' | 'product_name' | 'case_gross_weight_lb' | 'freight_class' | 'divergence_count' | 'annual_cost'
@@ -68,7 +69,7 @@ function SortableHeader({
   )
 }
 
-export default function PortfolioView({ data }: PortfolioViewProps) {
+export default function PortfolioView({ data, fourSystem }: PortfolioViewProps) {
   const [sortColumn, setSortColumn] = useState<SortColumn>('annual_cost')
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc')
   const [expandedSku, setExpandedSku] = useState<string | null>(null)
@@ -102,6 +103,20 @@ export default function PortfolioView({ data }: PortfolioViewProps) {
         <div className="pv-kpi-card">
           <span className="pv-kpi-value">{data.aggregate.total_skus}</span>
           <span className="pv-kpi-label">Total SKUs analyzed</span>
+        </div>
+        <div className="pv-kpi-card" data-testid="pv-four-system-counts">
+          <span className="pv-kpi-value">
+            {fourSystem.counts.published_differs_from_erp} of {fourSystem.counts.total_skus}
+          </span>
+          <span className="pv-kpi-label">Published record differs from ERP</span>
+          <span className="pv-kpi-value">
+            {fourSystem.counts.erp_differs_from_warehouse} of {fourSystem.counts.total_skus}
+          </span>
+          <span className="pv-kpi-label">ERP differs from warehouse measurement</span>
+          <span className="pv-kpi-label">
+            Differs: case weight or a case dimension more than {fourSystem.tolerances.weight_lb} lb
+            or {fourSystem.tolerances.dimension_in} in apart.
+          </span>
         </div>
       </div>
 

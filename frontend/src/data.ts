@@ -1,6 +1,7 @@
-import type { HeroData, AllSkusData } from './types'
+import type { HeroData, AllSkusData, FourSystemData } from './types'
 import heroJson from './data/hero.json'
 import allSkusJson from './data/all_skus.json'
+import fourSystemJson from './data/four_system.json'
 
 // These guards run at import time. They check the shapes the components
 // actually index into — not just the top-level keys — so a malformed export
@@ -51,8 +52,31 @@ function assertAllSkusData(data: unknown): asserts data is AllSkusData {
   }
 }
 
+function assertFourSystemData(data: unknown): asserts data is FourSystemData {
+  const obj = data as Record<string, unknown>
+  if (!Array.isArray(obj.skus) || !obj.counts || !obj.tolerances) {
+    throw new Error('four_system.json missing required keys: skus, counts, tolerances')
+  }
+  // PortfolioView renders these three counts directly.
+  const counts = obj.counts as Record<string, unknown>
+  for (const field of ['published_differs_from_erp', 'erp_differs_from_warehouse', 'total_skus']) {
+    if (typeof counts[field] !== 'number') {
+      throw new Error(`four_system.json: counts.${field} must be a number`)
+    }
+  }
+  for (const sku of obj.skus as Record<string, unknown>[]) {
+    for (const system of ['wms', 'erp', 'gdsn', 'shopify']) {
+      if (!sku[system]) {
+        throw new Error(`four_system.json: ${String(sku.sku)} is missing ${system}`)
+      }
+    }
+  }
+}
+
 assertHeroData(heroJson)
 assertAllSkusData(allSkusJson)
+assertFourSystemData(fourSystemJson)
 
 export const heroData: HeroData = heroJson
 export const allSkusData: AllSkusData = allSkusJson
+export const fourSystemData: FourSystemData = fourSystemJson
