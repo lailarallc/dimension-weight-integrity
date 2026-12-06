@@ -100,8 +100,9 @@ export default function App() {
       </main>
       <footer className="site-disclosure">
         <p>
-          Built on the Cinderhaven synthetic dataset. Cost models are computed
-          from physics and published rate benchmarks, not asserted.
+          Built on the Cinderhaven synthetic dataset. Freight and parcel costs
+          are computed from physics and published rate benchmarks. The
+          chargeback cost is a model assumption, not a published rate.
         </p>
         <p className="site-disclosure__sources" id="sources">
           Sources, checked December 6, 2026. Compliance chargebacks: the $200
