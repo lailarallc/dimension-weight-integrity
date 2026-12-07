@@ -229,3 +229,8 @@ shouldn't re-attempt dead ends because the lesson got lost.
 **Status:** Resolved
 
 **Tags:** browser-verification, viewport, degenerate-frame, false-positive, responsive, measurement-hygiene
+
+### 2026-12-06 — Python tests fail in a fresh worktree: data/generated is gitignored
+- **What happened:** pytest in a new worktree raised FileNotFoundError for data/generated CSVs. The first copy (`cp -r generated data/`) put the files directly in data/ instead of data/generated.
+- **Fix:** Copy the main checkout's data/generated into the worktree's data/generated (not committed). 104 tests then passed.
+- **Tags:** worktree, gitignore, generated-data, tests

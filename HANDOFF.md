@@ -9,6 +9,16 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-06 21:30 — /wrap: unsourced claims, retailer names, kit removal (batch rulings)
+
+**Started from:** Job 2: the Walmart SQEP / Surpass citation under the $200 chargeback.
+
+**Did:** PR 5 (merged and deployed tonight by Shawn): the Surpass source (domain no longer resolves) was replaced. The chargeback line now reads as a model assumption ($ per event and events per year are modeled, not a published rate for dimension mismatches); footer Sources cites SPS Commerce "Calculating SQEP Fines by Defect" (no retailer name on the page). Footer (ruling 3) says freight and parcel are computed from physics and published benchmarks and the chargeback cost is a model assumption. New test pins the label and the absence of partner names. 45 frontend + 104 Python tests pass.
+
+**State:** main has PR 5. Local branch `fix/chargeback-assumption-source` deleted, worktree removed.
+
+**Next:** Nothing open from this session.
+
 ## 2026-12-05 — Four-system export + two counts (branch feat/four-system-counts, NOT merged)
 
 **Did:** Exported all 50 SKUs' warehouse/ERP/GDSN/Shopify values to `frontend/src/data/four_system.json` and added one Portfolio KPI card: published record differs from ERP for **48 of 50**; ERP differs from warehouse measurement for **43 of 50** (tolerance 0.5 lb / 0.5 in). `hero.json` and `all_skus.json` are byte-identical; 27 and 20 unchanged.

@@ -198,6 +198,11 @@ Each entry:
 
 ---
 
+### 2026-12-06 — The dimension-mismatch chargeback is a model assumption, not a sourced rate (Shawn, ruling 3)
+- **Why:** No public source gives a per-event fee or event count for dimension or weight defects. SPS Commerce's SQEP page supports a per-PO-per-defect admin fee in general, not for this defect.
+- **Scope:** CostReveal chargeback source line, App.tsx footer Sources and summary sentence.
+- **Do not:** cite a retailer program or vendor page as the source of the chargeback figure, or call every cost "not asserted".
+
 ## Reversed / Superseded
 
 [None yet]
