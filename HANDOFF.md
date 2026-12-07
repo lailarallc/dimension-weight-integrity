@@ -9,6 +9,18 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-06 — SESSION CLOSE (wrap): four-system counts merged and live
+
+**Started from:** Branch `feat/four-system-counts` ready, awaiting "merge it".
+
+**Did:** Owner said merge after a Linux golden run. Opened PR #4; golden, client-mode and drift all passed on ubuntu. Merged as `f72016e`; Pages deploy succeeded and main-branch checks re-passed. Live bundle `index-BaGmKdaU.js` matches the local build and contains 48, 43 and 27. Worktree, branch (local + remote) and the temporary `launch.json` preview entry removed.
+
+**State:** Live and correct at dimensions.lailarallc.com. `main` also carries `e5113c3` (PR #5, chargeback label) from another session. The shared checkout `published/dimension-weight-integrity` is still at `de97ad1`, behind origin/main; left untouched.
+
+**Next:** Owner pushes the corrected blog post `gdsn-attribute-errors-retailer-rejection` (48/50, 43/50, all 50 differ at exact compare; no "where the error entered" claim). Optional: fast-forward the shared checkout once no session is using it. The counts were never checked against the production DB — only the extracts.
+
+---
+
 ## 2026-12-06 21:30 — /wrap: unsourced claims, retailer names, kit removal (batch rulings)
 
 **Started from:** Job 2: the Walmart SQEP / Surpass citation under the $200 chargeback.
@@ -18,6 +30,8 @@ For things that didn't work, see FAILURES.md.
 **State:** main has PR 5. Local branch `fix/chargeback-assumption-source` deleted, worktree removed.
 
 **Next:** Nothing open from this session.
+
+---
 
 ## 2026-12-05 — Four-system export + two counts (branch feat/four-system-counts, NOT merged)
 

@@ -234,3 +234,33 @@ shouldn't re-attempt dead ends because the lesson got lost.
 - **What happened:** pytest in a new worktree raised FileNotFoundError for data/generated CSVs. The first copy (`cp -r generated data/`) put the files directly in data/ instead of data/generated.
 - **Fix:** Copy the main checkout's data/generated into the worktree's data/generated (not committed). 104 tests then passed.
 - **Tags:** worktree, gitignore, generated-data, tests
+
+---
+
+### 2026-12-05 — New SHA-locked JSON would have failed the golden test on Linux
+
+**Attempted:** Generated `four_system.json` on Windows and locked its SHA-256 in `tests/test_demo_golden.py` from the working-copy bytes.
+
+**Why it didn't work:** The working copy was CRLF (autocrlf) while the index held LF. The golden test hashes the checked-out file, so the hash would differ on the ubuntu CI runner. Locally it passed, which hid it.
+
+**What we tried instead:** Marked the file `-text` in `.gitattributes`, made the exporter write it with `newline="
+"`, relocked the SHA, and then had the owner's PR run golden on Linux before merging. It passed first time.
+
+**Status:** Resolved
+
+**Tags:** line-endings, crlf, gitattributes, golden-test, sha-lock, windows, ci
+
+---
+
+### 2026-12-05 — Reconcile script used the wrong packaging offset
+
+**Attempted:** Recomputed `divergence_count` for all 50 SKUs from the raw CSVs to prove the extracts equal the marts.
+
+**Why it didn't work:** Hard-coded a 0.30 lb packaging offset instead of the generator's 1.05, so every count was off by one — looked like the extracts disagreed with the mart.
+
+**What we tried instead:** Read the generator, used 1.05, and all 50 matched. Lesson: take constants from the source, not memory, before concluding data disagrees.
+
+**Status:** Resolved
+
+**Tags:** reconciliation, constants, false-mismatch, data-gen
+
