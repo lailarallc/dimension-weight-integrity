@@ -119,6 +119,9 @@ export default function App() {
           (updated June 21, 2023). That page lists no defect for dimension or
           weight mismatches and gives no event count.
         </p>
+        <p>
+          Built by <a href="https://lailarallc.com" target="_blank" rel="noopener">Lailara LLC</a>: data hygiene and process hygiene.
+        </p>
       </footer>
     </div>
   )
