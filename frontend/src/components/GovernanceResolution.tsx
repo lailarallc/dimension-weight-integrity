@@ -15,7 +15,7 @@ export default function GovernanceResolution({ data }: GovernanceResolutionProps
     <section className="resolution-view">
       <h2 className="resolution-title">The Resolution: Governed Measurement of Record</h2>
       <p className="resolution-intro">
-        The WMS physical measurement becomes the single source of truth — the
+        The WMS physical measurement becomes the single source of truth, the
         Measurement of Record. When GDSN, ERP, and Shopify all reference it,
         freight class aligns to physics, parcel weights match actual shipments,
         and compliance chargebacks disappear. Both channels clear simultaneously.

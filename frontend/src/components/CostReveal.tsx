@@ -43,7 +43,7 @@ const DRIVER_SECTIONS: DriverSection[] = [
       const dims = gdsnDims(data)
       const density = (key: string) => {
         const value = num(basis, key)
-        return value == null ? '—' : value.toFixed(2)
+        return value == null ? 'n/a' : value.toFixed(2)
       }
       return [
         `GDSN publishes inflated dimensions${dims ? ` (${dims})` : ''} yielding density`,
@@ -57,7 +57,7 @@ const DRIVER_SECTIONS: DriverSection[] = [
     // against annual case volume. How cases stack on a pallet cancels out.
     volumeLabel: 'cases/yr',
     source:
-      'LTL rates: modeled stand-in — class 50=$18.00/cwt, class 55=$19.80/cwt. Per-class step sized from published 15–25%-per-step benchmarks (Red Stag, Jansson LLC).',
+      'LTL rates: modeled stand-in. Class 50=$18.00/cwt, class 55=$19.80/cwt. Per-class step sized from published 15-25%-per-step benchmarks (Red Stag, Jansson LLC).',
   },
   {
     key: 'parcel_reweigh',
@@ -67,10 +67,10 @@ const DRIVER_SECTIONS: DriverSection[] = [
       const gross = num(basis, 'dtc_parcel_gross_lb')
       const dim = num(basis, 'dim_weight_lb')
       return [
-        `Shopify lists ship weight as ${shopify == null ? '—' : formatWeight(shopify)}`,
+        `Shopify lists ship weight as ${shopify == null ? 'n/a' : formatWeight(shopify)}`,
         `(unit net weight, not case gross). Actual parcel weighs`,
-        `${gross == null ? '—' : formatWeight(gross)} with DIM weight of`,
-        `${dim == null ? '—' : formatWeight(dim)}. Carriers bill at the greater:`,
+        `${gross == null ? 'n/a' : formatWeight(gross)} with DIM weight of`,
+        `${dim == null ? 'n/a' : formatWeight(dim)}. Carriers bill at the greater:`,
         `${num(basis, 'billable_weight_lb')} lb.`,
       ].join(' ')
     },
