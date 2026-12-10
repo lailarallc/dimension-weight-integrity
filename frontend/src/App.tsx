@@ -58,14 +58,14 @@ export default function App() {
             $565K; concentrating it on the other SKUs lowers it to $64.4K.
           </p>
           <p className="hero-stat-disclosure">
-            Synthetic dataset &mdash; a modeled ~$25M specialty food portfolio.
+            Synthetic dataset: a modeled ~$25M specialty food portfolio.
             Data is synthetic; methodology and cost models are real.
           </p>
         </div>
 
         <p className="app-lede">
-          Four systems &mdash; NetSuite, the WMS, GDSN, and Shopify &mdash;
-          disagree on what each product weighs and measures. The mismatches
+          Four systems disagree on what each product weighs and measures:
+          NetSuite, the WMS, GDSN, and Shopify. The mismatches
           reclassify freight, trigger parcel reweigh back-bills, and draw
           retailer chargebacks.
         </p>
@@ -77,7 +77,7 @@ export default function App() {
             records a weight at item setup; the warehouse measures the physical
             case at receiving; the GDSN feed publishes a padded outer box for
             retailers; Shopify carries the weight of a single unit as it ships
-            to a customer. Every value is right for its own purpose &mdash;
+            to a customer. Every value is right for its own purpose,
             which is exactly why no one team ever reconciles them, and the gap
             keeps costing money.
           </p>
