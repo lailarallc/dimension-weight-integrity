@@ -96,7 +96,7 @@ export default function QuizView({ data, onComplete }: QuizViewProps) {
                 {SYSTEM_DISPLAY_NAMES[key] ?? key}
               </span>
               <span className="quiz-card__weight">
-                {weight !== null ? formatWeight(weight) : '—'}
+                {weight !== null ? formatWeight(weight) : 'n/a'}
               </span>
               <span className="quiz-card__dims">
                 {dims
