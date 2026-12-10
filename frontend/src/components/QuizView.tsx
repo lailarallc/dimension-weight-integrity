@@ -16,9 +16,9 @@ const SYSTEM_DISPLAY_NAMES: Record<string, string> = {
 
 const ANNOTATIONS: Record<string, string> = {
   erp: 'Weight understated ~7%; dimensions rounded to whole inches',
-  wms: 'Physical measurement at receiving — the measurement of record',
-  gdsn: 'Outer-box dims inflated for safe transit — overstates density',
-  shopify: 'Unit net weight, not case gross — wildly understated',
+  wms: 'Physical measurement at receiving, the measurement of record',
+  gdsn: 'Outer-box dims inflated for safe transit: overstates density',
+  shopify: 'Unit net weight, not case gross: wildly understated',
 }
 
 function getWeight(sys: SystemData): number | null {

@@ -35,7 +35,7 @@ describe('QuizView', () => {
     expect(wmsCard.className).toContain('quiz-card--correct')
     expect(
       screen.getByText(
-        'Physical measurement at receiving — the measurement of record',
+        'Physical measurement at receiving, the measurement of record',
       ),
     ).toBeInTheDocument()
   })
@@ -57,16 +57,16 @@ describe('QuizView', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Physical measurement at receiving — the measurement of record',
+        'Physical measurement at receiving, the measurement of record',
       ),
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Outer-box dims inflated for safe transit — overstates density',
+        'Outer-box dims inflated for safe transit: overstates density',
       ),
     ).toBeInTheDocument()
     expect(
-      screen.getByText('Unit net weight, not case gross — wildly understated'),
+      screen.getByText('Unit net weight, not case gross: wildly understated'),
     ).toBeInTheDocument()
   })
 

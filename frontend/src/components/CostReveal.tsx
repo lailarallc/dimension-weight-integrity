@@ -57,7 +57,7 @@ const DRIVER_SECTIONS: DriverSection[] = [
     // against annual case volume. How cases stack on a pallet cancels out.
     volumeLabel: 'cases/yr',
     source:
-      'LTL rates: modeled stand-in — class 50=$18.00/cwt, class 55=$19.80/cwt. Per-class step sized from published 15–25%-per-step benchmarks (Red Stag, Jansson LLC).',
+      'LTL rates: modeled stand-in. Class 50=$18.00/cwt, class 55=$19.80/cwt. Per-class step sized from published 15-25%-per-step benchmarks (Red Stag, Jansson LLC).',
   },
   {
     key: 'parcel_reweigh',
