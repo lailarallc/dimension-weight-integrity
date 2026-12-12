@@ -10,6 +10,17 @@ interface PortfolioViewProps {
 type SortColumn = 'sku' | 'product_name' | 'case_gross_weight_lb' | 'freight_class' | 'divergence_count' | 'annual_cost'
 type SortDirection = 'asc' | 'desc'
 
+// Column headers, also used as each cell's data-label (the stacked phone layout
+// prints the label beside the value).
+const COLUMN_LABELS: Record<SortColumn, string> = {
+  sku: 'SKU',
+  product_name: 'Product Name',
+  case_gross_weight_lb: 'MoR Weight (lb)',
+  freight_class: 'Freight Class',
+  divergence_count: 'Divergence Count',
+  annual_cost: 'Annual Cost',
+}
+
 const DRIVER_LABELS: Record<string, string> = {
   ltl_reclass: 'LTL Reclassification',
   parcel_reweigh: 'Parcel Reweigh',
@@ -58,6 +69,7 @@ function SortableHeader({
   const isActive = column === sortColumn
   return (
     <th
+      role="columnheader"
       className={align === 'right' ? 'pv-th pv-th--right' : 'pv-th'}
       aria-sort={isActive ? (sortDirection === 'asc' ? 'ascending' : 'descending') : 'none'}
     >
@@ -121,20 +133,20 @@ export default function PortfolioView({ data, fourSystem }: PortfolioViewProps) 
       </div>
 
       <div className="pv-table-wrapper">
-        <table className="pv-table">
-          <thead>
-            <tr>
+        <table className="pv-table" role="table">
+          <thead role="rowgroup">
+            <tr role="row">
               {([
-                ['sku', 'SKU'],
-                ['product_name', 'Product Name'],
-                ['case_gross_weight_lb', 'MoR Weight (lb)'],
-                ['freight_class', 'Freight Class'],
-                ['divergence_count', 'Divergence Count'],
-              ] as [SortColumn, string][]).map(([column, label]) => (
+                'sku',
+                'product_name',
+                'case_gross_weight_lb',
+                'freight_class',
+                'divergence_count',
+              ] as SortColumn[]).map((column) => (
                 <SortableHeader
                   key={column}
                   column={column}
-                  label={label}
+                  label={COLUMN_LABELS[column]}
                   sortColumn={sortColumn}
                   sortDirection={sortDirection}
                   onSort={handleSort}
@@ -142,7 +154,7 @@ export default function PortfolioView({ data, fourSystem }: PortfolioViewProps) 
               ))}
               <SortableHeader
                 column="annual_cost"
-                label="Annual Cost"
+                label={COLUMN_LABELS.annual_cost}
                 sortColumn={sortColumn}
                 sortDirection={sortDirection}
                 onSort={handleSort}
@@ -150,7 +162,7 @@ export default function PortfolioView({ data, fourSystem }: PortfolioViewProps) 
               />
             </tr>
           </thead>
-          <tbody>
+          <tbody role="rowgroup">
             {sorted.map(sku => (
               <SkuRow
                 key={sku.sku}
@@ -178,6 +190,7 @@ function SkuRow({ sku, isExpanded, onToggle }: { sku: SkuSummary; isExpanded: bo
   return (
     <>
       <tr
+        role="row"
         className="pv-row"
         onClick={onToggle}
         onKeyDown={(e) => {
@@ -191,16 +204,16 @@ function SkuRow({ sku, isExpanded, onToggle }: { sku: SkuSummary; isExpanded: bo
         aria-label={`${sku.sku} ${sku.product_name}, cost breakdown`}
         style={{ cursor: 'pointer' }}
       >
-        <td className="pv-td">{sku.sku}</td>
-        <td className="pv-td">{sku.product_name}</td>
-        <td className="pv-td">{formatWeight(sku.case_gross_weight_lb)}</td>
-        <td className="pv-td">{formatClass(sku.freight_class)}</td>
-        <td className="pv-td">{sku.divergence_count}</td>
-        <td className="pv-td pv-td--right">{formatCurrency(sku.cost.total_annual_cost)}</td>
+        <td role="cell" className="pv-td">{sku.sku}</td>
+        <td role="cell" className="pv-td" data-label={COLUMN_LABELS.product_name}>{sku.product_name}</td>
+        <td role="cell" className="pv-td" data-label={COLUMN_LABELS.case_gross_weight_lb}>{formatWeight(sku.case_gross_weight_lb)}</td>
+        <td role="cell" className="pv-td" data-label={COLUMN_LABELS.freight_class}>{formatClass(sku.freight_class)}</td>
+        <td role="cell" className="pv-td" data-label={COLUMN_LABELS.divergence_count}>{sku.divergence_count}</td>
+        <td role="cell" className="pv-td pv-td--right" data-label={COLUMN_LABELS.annual_cost}>{formatCurrency(sku.cost.total_annual_cost)}</td>
       </tr>
       {isExpanded && (
-        <tr className="pv-expanded-row">
-          <td className="pv-expanded-cell" colSpan={6}>
+        <tr role="row" className="pv-expanded-row">
+          <td role="cell" className="pv-expanded-cell" colSpan={6}>
             <div className="pv-expanded-panel">
               <h4 className="pv-expanded-title">Cost Drivers</h4>
               {activeDrivers.length === 0 && (
