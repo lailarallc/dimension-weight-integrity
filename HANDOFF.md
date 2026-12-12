@@ -9,6 +9,23 @@ For things that didn't work, see FAILURES.md.
 
 ---
 
+## 2026-12-11 — /improve batch (unattended): fresh-clone suite + CI gate
+
+**Branch / worktree:** `claude/improve-2026-12-11` at `C:\Users\mssha\projects\published\dimension-weight-integrity-improve-2026-12-11`. Local commits only: not pushed, not merged.
+
+**Did:** Skipped the class-mismatch test when the gitignored CSV is absent (the suite went 1 failed -> clean on a fresh clone). Added `tests.yml` so CI runs the whole Python suite, not just golden + client-mode. Filled the TBD stack section in CLAUDE.md. Ran ce-code-review: 1 P2 (dangling PLAN reference, fixed by the PLAN.md arc) and 2 P3 (hard-coded skip count, fixed; CSV-gated tests never run in CI, deferred to the PLAN follow-up). Gitleaks: 0 findings in 122 commits and the tree. Published figures re-checked against shipped JSON: unchanged.
+
+**Tests:** CI commands (drift gate, engagement guard, golden 10, client-mode 7) all pass before and after. Full Python suite: baseline 98 passed / 1 failed / 5 skipped on a fresh clone, 104 passed with `data/generated/` copied in; final 98 passed / 6 skipped without data, 104 passed with it. Vitest 45 passed; build clean.
+
+**Needs you:**
+- 12 npm advisories (3 moderate, 9 high), all dev-only (`npm audit --omit=dev` clean). Run `npm audit fix` in `frontend/` if you want them gone.
+- README Deploy says Cloudflare's Git integration deploys on push; `deploy.yml` also deploys with wrangler. Check the Pages dashboard: if both are live, every push deploys twice.
+- `tests.yml` has not run on ubuntu yet. The first PR run is the check; merging is yours.
+
+**Next:** Owner merges the branch after the ubuntu run. Then the PLAN.md follow-up: let the CSV-gated tests run in CI (fixture or DB-free generator).
+
+---
+
 ## 2026-12-06 — SESSION CLOSE (wrap): four-system counts merged and live
 
 **Started from:** Branch `feat/four-system-counts` ready, awaiting "merge it".

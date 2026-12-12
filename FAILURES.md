@@ -264,3 +264,9 @@ shouldn't re-attempt dead ends because the lesson got lost.
 
 **Tags:** reconciliation, constants, false-mismatch, data-gen
 
+---
+
+### 2026-12-11 — Commit message overstated untested CI coverage (87, not 92)
+- **What happened:** The first `tests.yml` commit message said 92 of 104 Python tests were ungated. Golden (10) and client-mode (7) gate 17, so the true figure is 87. Caught on re-read before anything left the worktree; the message was amended.
+- **Lesson:** Recompute any count put in a commit message from the test logs, not from memory.
+- **Tags:** counts, commit-message, verification

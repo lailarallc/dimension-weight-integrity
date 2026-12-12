@@ -5,6 +5,34 @@ session. For session-by-session state, see HANDOFF.md.
 
 ---
 
+## Current arc: Improvement pass 2026-12-11 (overdue /improve)
+
+**Goal:** Improvement pass: make the Python suite run clean on a fresh clone and gate it in CI.
+
+**Why this arc, why now:** Scheduled /improve was due 2026-10-25 (overdue). Run unattended by the 2026-12-11 batch; no owner interview, so HANDOFF.md open items stood in for owner concerns (none were code items). Audit found: the full suite errored on a fresh clone (1 failed, FAILURES 2026-12-06); CI ran only 17 of 104 Python tests (golden + client-mode); CLAUDE.md still said the stack was TBD. Published figures re-checked against the shipped JSON: portfolio $208,310.87 = sum of 50 SKU totals, every driver = per_unit_delta x annual_units, hero $4,865.89, KPIs 27 / 48 / 43 unchanged.
+
+**Tasks:**
+- [x] Skip the class-mismatch test when `data/generated/gdsn_published.csv` is absent (`e3ef271`)
+- [x] Add `.github/workflows/tests.yml` running `python -m pytest tests -q -rs` (`4dd850c`)
+- [x] Replace the TBD stack section in CLAUDE.md (`aea71ae`)
+- [x] Drop the hard-coded skip count flagged by code review (`5205a85`)
+- [ ] Follow-up for the new skip (tests/CLAUDE.md requires one): make the CSV-gated tests run in CI. Options: commit a small fixture of the four extracts, or teach the generator to run from a committed product-master snapshot without a DB. Until then `test_published_class_mismatch_count_is_the_true_count` and the five CSV checks in `test_data_gen.py` run only where `data/generated/` exists.
+
+**Out of scope (deferred):**
+- `npm audit fix` for 12 dev-only advisories: dependency versions are not changed in an unattended pass (Needs you).
+- README Deploy section vs `deploy.yml`: can't verify the Cloudflare dashboard from here (Needs you).
+- Vitest in CI: not added this pass; it changes no figure and the deploy job already type-checks and builds.
+- CSV formula-injection hardening in `client_mode.py` output: client-local data, low risk.
+
+**Definition of done:**
+- `python -m pytest tests -q` passes with and without `data/generated/` (104 passed / 98 passed + 6 skipped).
+- `tests.yml` exists and runs that command without secrets or a database; first ubuntu run confirms it.
+- CLAUDE.md stack section names the locked stack.
+
+---
+
+## Previous arc (complete 2026-07-28)
+
 ## Goal
 
 Build the dimension & weight integrity piece: synthetic data generation,
@@ -149,3 +177,10 @@ per DTC order), which moves the parcel lane.
   - **Corrected the ERP quiz annotation** — it claimed "net weight stored in gross field" beside a card showing 20.00 lb, which is neither the unit net (1.00) nor case net (12.00); the hero takes the "biased low ~7% + rounded dims" path.
   - **Bound the cost-driver prose to `driver.basis`** so the explanations can no longer drift from the numbers — the same failure mode behind the $20,000 lede and the wrong hero SKU name.
 - **Final state:** 57 Python + 41 frontend tests pass, build clean.
+
+### 2026-12-11 — Improvement pass (unattended batch, overdue since 2026-10-25)
+- **Trigger:** Scheduled review, overdue; run by the 2026-12-11 /improve batch without owner questions.
+- **What was reviewed:** Workflow files, Python + frontend tests, CI workflows, dependencies (npm audit, pinned requirements), gitleaks over 122 commits + tree, prod_guard wiring, published figures vs shipped JSON, ce-code-review (6 reviewers) on the diff.
+- **What was fixed:** fresh-clone test failure (skip guard); full Python suite added to CI (`tests.yml`); CLAUDE.md stack section; hard-coded skip count removed after review.
+- **Deferred:** CSV-gated tests in CI (needs a fixture or DB-free generator); 12 dev-only npm advisories (owner); README deploy description vs `deploy.yml` (owner); Vitest in CI.
+- **Next review:** 2027-01-08 (commits in the last two weeks: active cadence, 4 weeks)
