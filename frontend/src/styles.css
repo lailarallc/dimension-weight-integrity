@@ -15,6 +15,7 @@
   --gridline: #d9d9d9;
   --reference: #666666;
   --disabled: #b3b3b3;
+  --london-90: #e0e0e0; /* DS subtle separator */
   --london-95: #f2f2f2; /* DS soft card surface */
 
   /* Chicago (accent blue) */
@@ -236,6 +237,15 @@ body {
   border-bottom: 1px solid var(--gridline);
   margin-bottom: var(--section-gap);
   overflow-x: auto;
+}
+
+/* Phone: wrap the chapter tabs instead of scrolling them sideways
+   (DS: nothing scrolls sideways at 640px and below). */
+@media (max-width: 640px) {
+  .chapter-nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
 }
 
 .chapter-tab {
@@ -1007,6 +1017,73 @@ body {
 
   .pv-driver-name {
     min-width: auto;
+  }
+}
+
+/* Phone: the portfolio table stacks each row as a labeled block
+   (DS Tables > Mobile, <=640px). No sideways scroll wrapper. */
+@media (max-width: 640px) {
+  .pv-table-wrapper {
+    overflow-x: visible;
+  }
+
+  .pv-table,
+  .pv-table tbody,
+  .pv-table tr,
+  .pv-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .pv-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .pv-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--london-90);
+  }
+
+  .pv-table td {
+    border: none;
+    padding: 4px 12px;
+    white-space: normal;
+  }
+
+  .pv-table td[data-label] {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .pv-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    text-align: left;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+
+  .pv-table td:empty {
+    display: none;
+  }
+
+  .pv-table tr.pv-expanded-row {
+    padding: 0 0 8px;
+  }
+
+  .pv-table td.pv-expanded-cell {
+    padding: 0;
   }
 }
 
