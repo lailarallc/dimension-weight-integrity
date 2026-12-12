@@ -4,7 +4,7 @@ name: tests
 # E2E reconciliation, README figures, prod-guard wiring). golden.yml and
 # client-mode.yml each run one file; before this job nothing ran the rest.
 # Credential-free: no secrets, no database. test_client_mode.py skips here
-# (lailara_engagement is not installed), and the six tests that read the
+# (lailara_engagement is not installed), and the tests that read the
 # gitignored data/generated/ CSVs skip on a clean checkout.
 
 on:
