@@ -203,6 +203,19 @@ Each entry:
 - **Scope:** CostReveal chargeback source line, App.tsx footer Sources and summary sentence.
 - **Do not:** cite a retailer program or vendor page as the source of the chargeback figure, or call every cost "not asserted".
 
+## Improvement pass 2026-12-11
+
+### 2026-12-11 — CSV-gated tests skip on a fresh clone; the full suite runs in CI
+- **Decision:** `test_published_class_mismatch_count_is_the_true_count` skips when `data/generated/gdsn_published.csv` is absent, as the `test_data_gen.py` CSV checks already do. A new `tests.yml` runs `python -m pytest tests -q -rs` on push and PR after installing the pinned `requirements.txt`.
+- **Why:** `data/generated/` is gitignored, so the test errored on every fresh clone and would have reddened any CI job. Before `tests.yml`, CI ran 17 of 104 Python tests. Alternatives: commit the four extracts as fixtures (changes what the repo tracks and the golden boundary, deferred to the owner's follow-up), or generate them in CI (the generator reads `raw.product_master` from a DB or an uncommitted cache, so it can't run DB-free today).
+- **Scope:** `tests/test_cost_math.py`, `.github/workflows/tests.yml`. `-rs` prints every skip reason so a green run does not read as full coverage.
+- **Do not:** add a skip to any test in `tests/` without a PLAN.md item that brings it back (tests/CLAUDE.md). Today that list is: `test_published_class_mismatch_count_is_the_true_count` (test_cost_math.py) and, in `TestGeneratedCsvEncoding` (test_data_gen.py), the four parametrized `test_generated_csv_decodes_as_utf8` cases and `test_non_ascii_product_name_survives_a_round_trip`. All six are tracked by the PLAN.md 2026-12-11 follow-up; a seventh skip needs its own PLAN item.
+
+### 2026-12-11 — Safe defaults taken for the owner (unattended batch)
+- **Decision:** (1) No `npm audit fix`: 12 advisories (3 moderate, 9 high) are all in dev dependencies; `npm audit --omit=dev` is clean. (2) README Deploy text left as is: it says Cloudflare's Git integration deploys on push, while `deploy.yml` also runs `wrangler pages deploy`; which is live can't be checked without the dashboard. (3) `tests.yml` committed but not run on ubuntu: no push from this batch.
+- **Why:** Dependency versions, deploy paths and pushes are owner calls under the batch brief. Each is reversible and logged under Needs you in HANDOFF.md.
+- **Scope:** `frontend/package-lock.json`, README Deploy, `.github/workflows/tests.yml`.
+
 ## Reversed / Superseded
 
 [None yet]

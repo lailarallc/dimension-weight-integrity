@@ -18,9 +18,15 @@ by patching one system at a time?
 
 ## Stack and tools
 
-TBD — to be selected during brainstorm. The build spec proposes
-Python + dbt + Dagster + Postgres + static frontend, but this is
-not locked until `/ce:brainstorm` completes.
+Locked 2026-06-04 (see DECISIONS.md, Architecture & Pipeline):
+
+- Pipeline: Python data gen -> Postgres (this repo's own schema) -> dbt
+  (staging / intermediate / marts) -> static JSON export, orchestrated by
+  Dagster. Pinned in `requirements.txt`.
+- Frontend: React 19 + TypeScript + Vite 6, reading the committed JSON in
+  `frontend/src/data/`; deployed to Cloudflare Pages at
+  dimensions.lailarallc.com.
+- Tests: pytest (`tests/`), Vitest (`frontend/`).
 
 ## Project files
 

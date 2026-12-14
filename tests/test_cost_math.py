@@ -215,8 +215,15 @@ def test_published_class_mismatch_count_is_the_true_count():
     all_skus = json.loads((REPO_ROOT / "frontend" / "src" / "data" / "all_skus.json").read_text())
     mor_class = {s["sku"]: s["freight_class"] for s in all_skus["skus"]}
 
+    # data/generated/ is gitignored, so a fresh clone (and CI) has no extract.
+    # Skip like tests/test_data_gen.py does rather than erroring; see PLAN.md
+    # 2026-12-11 for the follow-up that would let this run everywhere.
+    gdsn_csv = REPO_ROOT / "data" / "generated" / "gdsn_published.csv"
+    if not gdsn_csv.exists():
+        pytest.skip("gdsn_published.csv not generated yet -- run data_gen first")
+
     expected = 0
-    with open(REPO_ROOT / "data" / "generated" / "gdsn_published.csv", encoding="utf-8") as f:
+    with open(gdsn_csv, encoding="utf-8") as f:
         for row in csv.DictReader(f):
             try:
                 cube = cube_ft3(

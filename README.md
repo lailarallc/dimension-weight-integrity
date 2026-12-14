@@ -75,6 +75,7 @@ Then materialize all four assets from the Dagster UI. The steps can also run ind
 ```
 # Python tests (cost math, data generation, export, E2E reconciliation)
 python -m pytest tests/ -v
+# Tests that read the gitignored data/generated/ CSVs skip until they exist
 
 # Frontend tests (Vitest)
 cd frontend && npm test
