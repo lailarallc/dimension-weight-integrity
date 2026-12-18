@@ -366,3 +366,15 @@ Documented that deploy path in the README and wrangler.jsonc (`6a59181`).
 split across 50 SKUs (`annual_wholesale_revenue_per_sku`) -- real per-SKU
 velocity would redistribute the portfolio total without much changing its
 size. Next `/improve` due 2026-10-25.
+
+## 2026-12-17 19:11
+
+**What changed:** `data_gen/shared.py` now load secrets from this repo's gitignored `.env` (PR #14).
+
+**Why:** Secrets come from the repo's own `.env`, never from Windows variables (global CLAUDE.md, 2026-12-17). CI and live apps keep their own secrets.
+
+**State:** This repo uses its own database login, so today's superuser rotation did not touch it; one script was proven to connect from `.env` alone.
+
+**Next:** Nothing open from this change.
+
+---
