@@ -104,10 +104,12 @@ divergence and dollar-cost model below is the dbt pipeline and is unchanged.
 
 ### Deploy
 
-**Pushing to `main` deploys the site.** The Cloudflare Pages project is
-connected to this GitHub repository, so it builds and publishes
-`dimensions.lailarallc.com` on every push. No manual step is required, and no
-credentials are needed locally.
+**Pushing to `main` deploys the site.** The GitHub Actions workflow
+`.github/workflows/deploy.yml` ("Build and deploy") runs the engagement guard,
+builds `frontend/`, and uploads `dist/` to the Cloudflare Pages project
+`dimension-weight-integrity` (`dimensions.lailarallc.com`) with the org
+`CLOUDFLARE_API_TOKEN` secret. Pushes that touch only `*.md` or `docs/**` skip
+it. No manual step is required, and no credentials are needed locally.
 
 `frontend/package.json` also carries a `deploy` script
 (`wrangler pages deploy dist`) for a manual direct upload. **It requires an
@@ -121,7 +123,7 @@ and the environment is non-interactive.
 ```
 
 To use it, run `wrangler login` in a real terminal first (or set
-`CLOUDFLARE_API_TOKEN` in the environment). Because the Git integration
+`CLOUDFLARE_API_TOKEN` in the environment). Because the workflow
 already covers normal deploys, reach for this only to publish a build that
 is not on `main`.
 
