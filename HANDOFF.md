@@ -390,3 +390,15 @@ size. Next `/improve` due 2026-10-25.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-20 16:51
+
+**What changed:** README names the Actions workflow as the deploy path (PR #18, aa2cdfd)
+
+**Why:** OPEN-ITEMS #36: it said the Cloudflare Git integration deploys.
+
+**State:** Wording only; the README-only push skips the deploy workflow by design.
+
+**Next:** Nothing open from this change.
+
+---
