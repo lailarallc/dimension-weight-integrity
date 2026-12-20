@@ -378,3 +378,15 @@ size. Next `/improve` due 2026-10-25.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-20 16:13
+
+**What changed:** frontend npm audit 13 findings to 0, lockfile only (PR #16, de966d7)
+
+**Why:** OPEN-ITEMS #37: dev-only findings, 1 critical (vite).
+
+**State:** Deployed. Built dist is byte-identical, so live serves the same hashed assets; checked at 375 with no console errors.
+
+**Next:** Nothing open from this change.
+
+---
