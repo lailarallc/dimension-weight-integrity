@@ -5,7 +5,7 @@ dimension_weight_integrity:
       type: postgres
       host: "{{ env_var('CINDERHAVEN_DB_HOST', 'localhost') }}"
       port: "{{ env_var('CINDERHAVEN_DB_PORT', '5432') | int }}"
-      user: "{{ env_var('CINDERHAVEN_DB_USER', 'postgres') }}"
+      user: "{{ env_var('CINDERHAVEN_DB_USER') }}"
       password: "{{ env_var('CINDERHAVEN_DB_PASSWORD', '') }}"
       dbname: "{{ env_var('CINDERHAVEN_DB_NAME', 'cinderhaven') }}"
       schema: dimension_weight_integrity

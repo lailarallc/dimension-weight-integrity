@@ -45,3 +45,24 @@ def test_dbt_build_refuses_before_running_dbt(fly_tunnel, monkeypatch):
     monkeypatch.setattr(assets.subprocess, "run", lambda *a, **kw: pytest.fail("dbt ran"))
     with pytest.raises(prod_guard.ProdDatabaseError):
         assets.dbt_build(dagster.build_asset_context())
+
+
+def test_user_comes_from_the_environment(monkeypatch):
+    seen = {}
+    monkeypatch.setattr(prod_guard, "check", lambda **kw: None)
+    monkeypatch.setattr(shared.psycopg2, "connect", lambda **kw: seen.update(kw))
+    monkeypatch.setenv("CINDERHAVEN_DB_USER", "some_writer")
+    shared.get_db_connection()
+    assert seen["user"] == "some_writer"
+
+
+def test_no_user_stops_before_connecting(monkeypatch):
+    monkeypatch.setattr(prod_guard, "check", lambda **kw: None)
+    monkeypatch.setattr(shared.psycopg2, "connect", lambda **kw: pytest.fail("connected"))
+    monkeypatch.delenv("CINDERHAVEN_DB_USER", raising=False)
+    with pytest.raises(SystemExit, match="CINDERHAVEN_DB_USER"):
+        shared.get_db_connection()
+
+
+def test_dbt_profile_has_no_default_user():
+    assert "env_var('CINDERHAVEN_DB_USER')" in (ROOT / "dbt" / "profiles.yml").read_text(encoding="utf-8")

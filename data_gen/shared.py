@@ -110,10 +110,13 @@ def db_host_port():
 def get_db_connection():
     host, port = db_host_port()
     prod_guard.check(host=host, port=port)  # refuses a fly tunnel to production
+    user = os.environ.get("CINDERHAVEN_DB_USER")
+    if not user:
+        raise SystemExit("CINDERHAVEN_DB_USER is not set. Put this repo's own login in its .env (see .env.example).")
     return psycopg2.connect(
         host=host,
         port=port,
-        user=os.environ.get("CINDERHAVEN_DB_USER", "postgres"),
+        user=user,
         password=os.environ.get("CINDERHAVEN_DB_PASSWORD", ""),
         dbname=os.environ.get("CINDERHAVEN_DB_NAME", "cinderhaven"),
     )
