@@ -57,7 +57,7 @@ Python dependencies are pinned in `requirements.txt` (`dbt-postgres`, `dagster`,
 python -m pip install -r requirements.txt
 ```
 
-Postgres connection is configured by environment variables `CINDERHAVEN_DB_HOST` / `CINDERHAVEN_DB_PORT` / `CINDERHAVEN_DB_USER` / `CINDERHAVEN_DB_PASSWORD` / `CINDERHAVEN_DB_NAME` (defaults: `localhost:5432`, user `postgres`, database `cinderhaven`).
+Postgres connection is configured by environment variables `CINDERHAVEN_DB_HOST` / `CINDERHAVEN_DB_PORT` / `CINDERHAVEN_DB_USER` / `CINDERHAVEN_DB_PASSWORD` / `CINDERHAVEN_DB_NAME` (defaults: `localhost:5432`, database `cinderhaven`; the user has no default).
 
 Against the shared Cinderhaven host, the pipeline writes as its own login, `dimension_weight_integrity`. That login owns the `dimension_weight_integrity` schema and reads `raw.product_master`. It is not a superuser. The platform's owner-run `scripts/create_writer_logins.ps1` creates the login and writes `CINDERHAVEN_DB_USER` and `CINDERHAVEN_DB_PASSWORD` into this repo's `.env`, which git ignores. `dagster dev` loads `.env` from the folder it starts in. A bare `dbt` or `python -m data_gen...` run does not, so export the variables first.
 
