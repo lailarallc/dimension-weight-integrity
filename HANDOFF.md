@@ -414,3 +414,15 @@ size. Next `/improve` due 2026-10-25.
 **Next:** Nothing open from this change.
 
 ---
+
+## 2026-12-23 23:06
+
+**What changed:** Voice v3 replaces the Economist style bullet.
+
+**Why:** Shawn approved voice v3 on 2026-12-23; it replaces the Economist voice.
+
+**State:** `CLAUDE.md` only; no code or figure changed.
+
+**Next:** Nothing open from this change.
+
+---
