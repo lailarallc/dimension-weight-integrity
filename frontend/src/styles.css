@@ -485,7 +485,7 @@ body {
 }
 
 .cost-reveal__total {
-  background: #1a1a1a;
+  background: #12231d;
   color: #ffffff;
   border-radius: var(--radius);
   padding: 32px;
@@ -855,7 +855,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background: #1a1a1a;
+  background: #12231d;
   border-radius: var(--radius);
   padding: 20px;
 }
