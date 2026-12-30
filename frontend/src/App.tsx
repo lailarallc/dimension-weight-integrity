@@ -50,7 +50,8 @@ export default function App() {
             leaks from this 50-SKU portfolio every year.
           </p>
           <p className="hero-stat-range">
-            Modeled on revenue spread evenly across the catalog.{' '}
+            This figure is estimated, modeled on revenue spread evenly across
+            the catalog. Counted:{' '}
             {allSkusData.aggregate.skus_with_class_mismatch} of the{' '}
             {allSkusData.aggregate.total_skus} SKUs have a freight class
             mismatch, and {freightCostSkus} of those carry a freight cost.
