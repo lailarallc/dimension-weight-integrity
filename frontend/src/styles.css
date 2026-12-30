@@ -25,29 +25,29 @@
   --chicago-surface: #e8eaf4;
 
   /* Hong Kong (teal) */
-  --hk-5: #063d32;
-  --hk-25: #0e6e5a;
-  --hk-35: #158f75;
-  --hk-55: #35b595;
-  --hk-85: #b5e4d8;
-  --hk-95: #e4f5f0;
+  --hk-5: #12231d;
+  --hk-25: #1f6b57;
+  --hk-35: #00775a;
+  --hk-55: #609d87;
+  --hk-85: #c1d9cf;
+  --hk-95: #e1ede8;
 
   /* Singapore (orange) */
-  --sg-8: #4a2508;
-  --sg-20: #7a3d10;
-  --sg-55: #ee8a2a;
-  --sg-95: #fdeee0;
+  --sg-8: #012139;
+  --sg-20: #024671;
+  --sg-55: #3a8fd0;
+  --sg-95: #e4f2fe;
 
   /* Tokyo (berry) */
-  --tokyo-20: #7e1f34;
-  --tokyo-40: #b82d4a;
-  --tokyo-95: #fbe9ed;
+  --tokyo-20: #6f1037;
+  --tokyo-40: #b04468;
+  --tokyo-95: #fee8ed;
 
   /* Brand red */
   --red: #cc100a;
 
   /* Typography */
-  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-sans: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 
   /* Layout */
