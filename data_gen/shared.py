@@ -29,7 +29,7 @@ SEED = 42
 PROJECT_ROOT = pathlib.Path(__file__).parent.parent
 DATA_DIR = PROJECT_ROOT / "data" / "generated"
 
-HERO_SKU_ID = "CHP-AS-002"
+HERO_SKU_ID = "CHP-AS-002-S"  # the platform codes each size since its 2026-12 rebuild; was CHP-AS-002
 
 # This repo's own schema (U19a: no consumer writes a platform schema). The
 # source tables load here and dbt builds every model here (dbt/dbt_project.yml,
